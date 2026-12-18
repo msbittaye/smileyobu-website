@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SmileYobu · Live delivery</title>
+<style>
+  :root { --navy:#1B2A4A; --orange:#F59E0B; }
+  html, body { margin:0; height:100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--navy); }
+  #map { position:fixed; inset:0; background:#e8eaed; }
+  .brand { position:fixed; top:12px; left:12px; background:#fff; border-radius:999px; padding:8px 14px;
+           font-weight:800; box-shadow:0 2px 8px rgba(0,0,0,.2); z-index:2; }
+  .brand span { color:var(--orange); }
+  .sheet { position:fixed; left:0; right:0; bottom:0; background:#fff; border-radius:20px 20px 0 0;
+           box-shadow:0 -4px 16px rgba(0,0,0,.15); padding:18px 20px 22px; z-index:2; }
+  .headline { font-size:26px; font-weight:800; margin:0 0 6px; }
+  .vehicle { font-size:18px; font-weight:700; margin:8px 0 2px; }
+  .row { display:flex; align-items:center; gap:14px; }
+  .row > div { flex:1; }
+  .avatar { width:64px; height:64px; border-radius:50%; background:var(--orange); object-fit:cover;
+            display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; }
+  .muted { color:#5b6475; font-size:14px; }
+  .note { margin-top:12px; color:#5b6475; font-size:13px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="brand">Smile<span>Yobu</span></div>
+<div class="sheet">
+  <div class="row">
+    <div>
+      <p class="headline" id="headline">Loading…</p>
+      <div class="vehicle" id="vehicle"></div>
+      <div class="muted" id="name"></div>
+    </div>
+    <div id="avatar"></div>
+  </div>
+  <div class="note" id="note">Live tracking of a SmileYobu delivery. Updates every 15 seconds.</div>
+</div>
+<script>
+  // ---- Fill these in once (they are public by design; never put a secret key here) ----
+  const SUPABASE_URL = "https://bvktrpyefynrjqrabxas.supabase.co";
+  const SUPABASE_KEY = "PASTE_SUPABASE_PUBLISHABLE_KEY";   // Supabase → Settings → API Keys → Publishable key
+  const MAPS_KEY     = "PASTE_GOOGLE_MAPS_BROWSER_KEY";    // Google key restricted to smileyobu.com/*
+  // ---------------------------------------------------------------------------------------
+
+  const token = new URLSearchParams(location.search).get("t") || "";
+  let map, riderMarker, pickupMarker, dropMarker, fitted = false;
+  const $ = (id) => document.getElementById(id);
+  const hhmm = (d) => d.toTimeString().slice(0, 5);
+
+  function km(a, b) {
+    const R = 6371, r = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+
+  function headline(d) {
+    const s = d.status;
+    if (d.ended) return s === "delivered" ? "Delivered" : "This delivery has ended";
+    if (s === "delivered") return "Delivered";
+    if (s === "cancelled") return "Delivery cancelled";
+    if (s === "submitted") return "Finding a rider…";
+    const p = d.rider_position, target = (s === "assigned" || s === "heading_to_pickup") ? d.pickup : d.destination;
+    if (p && target && target.lat != null) {
+      // Rough estimate: road ≈ 1.35 × straight line, 25 km/h in town.
+      const minutes = Math.max(1, Math.round(km(p, target) * 1.35 / 25 * 60));
+      const at = hhmm(new Date(Date.now() + minutes * 60000));
+      if (s === "assigned" || s === "heading_to_pickup") {
+        return d.arrived_pickup_at ? "Rider is at the pickup" : "Rider arrives at pickup ~" + at;
+      }
+      return "Delivered by ~" + at;
+    }
+    if (s === "collected") return "Parcel collected";
+    if (s === "on_the_way") return "On the way";
+    return "Rider is on the way";
+  }
+
+  function marker(pos, color, label) {
+    return new google.maps.Marker({ map, position: pos, label: label ? { text: label, color: "#fff", fontWeight: "700" } : undefined,
+      icon: { path: google.maps.SymbolPath.CIRCLE, scale: 11, fillColor: color, fillOpacity: 1, strokeColor: "#fff", strokeWeight: 3 } });
+  }
+
+  async function refresh() {
+    if (!token) { $("headline").textContent = "This link is not complete"; return; }
+    try {
+      const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/public_track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY },
+        body: JSON.stringify({ p_token: token }),
+      });
+      const d = await r.json();
+      if (!d) { $("headline").textContent = "This link is not valid"; return; }
+      $("headline").textContent = headline(d);
+      const rider = d.rider || {};
+      $("vehicle").textContent = [rider.plate, rider.colour, rider.model].filter(Boolean).join(" · ");
+      $("name").textContent = [rider.name, d.reference].filter(Boolean).join(" · ");
+      $("avatar").innerHTML = rider.photo_url
+        ? '<img class="avatar" alt="" src="' + encodeURI(rider.photo_url) + '">'
+        : (rider.name ? '<div class="avatar">' + rider.name.charAt(0).toUpperCase() + "</div>" : "");
+      if (!map || d.ended) return;
+      const bounds = new google.maps.LatLngBounds();
+      if (d.pickup && d.pickup.lat != null) {
+        pickupMarker = pickupMarker || marker(d.pickup, "#B45309", "P"); bounds.extend(d.pickup);
+      }
+      if (d.destination && d.destination.lat != null) {
+        dropMarker = dropMarker || marker(d.destination, "#B42318", "D"); bounds.extend(d.destination);
+      }
+      if (d.rider_position) {
+        if (!riderMarker) riderMarker = marker(d.rider_position, "#1B2A4A", "🏍");
+        riderMarker.setPosition(d.rider_position); bounds.extend(d.rider_position);
+      }
+      if (!fitted && !bounds.isEmpty()) {
+        map.fitBounds(bounds, { top: 60, bottom: 220, left: 30, right: 30 }); fitted = true;
+      }
+    } catch (e) {
+      $("note").textContent = "No connection. Trying again…";
+    }
+  }
+
+  window.initMap = function () {
+    map = new google.maps.Map($("map"), { center: { lat: 13.45, lng: -16.68 }, zoom: 13,
+      disableDefaultUI: true, gestureHandling: "greedy" });
+    refresh();
+    setInterval(refresh, 15000);
+  };
+  const s = document.createElement("script");
+  s.src = "https://maps.googleapis.com/maps/api/js?key=" + MAPS_KEY + "&callback=initMap";
+  s.async = true;
+  s.onerror = () => { refresh(); setInterval(refresh, 15000); };
+  document.head.appendChild(s);
+</script>
+</body>
+</html>

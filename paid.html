@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Payment · SmileYobu</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.png" alt=""><span class="name">Smile<b>Yobu</b></span></a>
+</div></header>
+<main class="center"><div>
+  <div class="tick" id="tick">✓</div>
+  <h1 id="title">Payment done – thank you!</h1>
+  <p id="text">Go back to the SmileYobu app. Your delivery shows <strong>Paid</strong> within a few seconds, and your rider can continue.</p>
+  <a class="btn btn-orange" id="back" href="#">Back to the SmileYobu app</a>
+  <p style="margin-top:18px;font-size:14px">If the button does nothing, close this page – the app is still open behind it.</p>
+</div></main>
+<script>
+  // Modem Pay sends people here after paying (or with ?cancelled=1 after cancelling).
+  if (new URLSearchParams(location.search).has('cancelled')) {
+    document.getElementById('tick').textContent = '✕';
+    document.getElementById('tick').style.background = '#FFE8D6';
+    document.getElementById('tick').style.color = '#7A2E0E';
+    document.getElementById('title').textContent = 'Payment not completed';
+    document.getElementById('text').textContent = 'Nothing was charged. Go back to the SmileYobu app to try again or choose another way to pay.';
+  }
+  // Closes the in-app payment tab; otherwise go back to where the payment started.
+  document.getElementById('back').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.close();
+    setTimeout(function () { history.length > 1 ? history.go(-history.length + 1) : null; }, 300);
+  });
+</script>
+</body>
+</html>
