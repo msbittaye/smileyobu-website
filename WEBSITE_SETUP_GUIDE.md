@@ -51,6 +51,14 @@ Test on the phone: https://smileyobu.com · https://smileyobu.com/privacy.html �
 - Modem Pay: send customers back to `https://smileyobu.com/paid.html` after paying.
 - Play Console: privacy policy link `https://smileyobu.com/privacy.html`.
 
+## "Get notified at launch" sign-ups
+1. Supabase → SQL Editor → run `202612190036_launch_signups.sql` (in the app project's supabase/migrations).
+2. Supabase → Project Settings → API Keys → copy the **Publishable key** (starts `sb_publishable_`; it is public by design).
+3. Open `index.html` in `C:\GitHub\smileyobu-website` with VS Code, find `PASTE_SUPABASE_PUBLISHABLE_KEY` near the bottom
+   and replace it with the key (keep the quotes). Save → GitHub Desktop → Commit → Push.
+4. Test: fill in the form on https://smileyobu.com → "Thank you!". See the list: run the last query of SQL 036.
+Never paste the **secret** / service_role key here.
+
 ## Changing the website later
 Open the repository on github.com → click a file → pencil ✏️ to edit, or **Add file → Upload files** to replace
 files → **Commit changes**. The site updates within a minute or two.
