@@ -56,10 +56,14 @@
       </div>
       <form id="notify-form" novalidate>
         <input type="text" name="company" id="nf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
-        <label><span>Your name <span class="opt">(optional)</span></span>
-          <input type="text" id="nf-name" maxlength="80" autocomplete="name"></label>
-        <label><span>Phone number or email</span>
-          <input type="text" id="nf-contact" maxlength="120" required inputmode="email" placeholder="Your phone number or name@email.com"></label>
+        <label><span>Your name</span>
+          <input type="text" id="nf-name" maxlength="80" autocomplete="name" required></label>
+        <label><span>Phone number</span>
+          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
+          <input type="tel" id="nf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="87x xxx xxx"></span></label>
+        <label><span>Email</span>
+          <input type="email" id="nf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
+        <p class="small hint">Fill in your phone number, your email, or both.</p>
         <div class="checks">
           <label class="check"><input type="checkbox" id="nf-send" checked> I want to send parcels</label>
           <label class="check"><input type="checkbox" id="nf-ride"> I want to become a rider</label>
@@ -174,18 +178,32 @@
   // "Get notified at launch" → Supabase (the website can only add a sign-up, never read the list).
   const SUPABASE_URL = "https://bvktrpyefynrjqrabxas.supabase.co";
   const SUPABASE_KEY = "sb_publishable_k9_Wif9ce-NiHOL6DQx4AA_kv_vKTm9";   // Supabase → Settings → API Keys → Publishable key (public, safe here)
+  // Phone: digits only, shown as "872 874 494" while typing (a pasted +220 is removed).
+  const phoneInput = document.getElementById('nf-phone');
+  phoneInput.addEventListener('input', () => {
+    let d = phoneInput.value.replace(/\D/g, '').replace(/^00/, '');
+    d = d.slice(0, d.startsWith('220') ? 12 : 9);           // allow a typed or pasted 220 in front
+    if (d.startsWith('220') && d.length === 12) d = d.slice(3);
+    phoneInput.value = d.length <= 9 && !(d.startsWith('220') && d.length > 3)
+      ? [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' ') : d;
+  });
   const form = document.getElementById('notify-form'), msg = document.getElementById('nf-msg'), btn = document.getElementById('nf-btn');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const contact = document.getElementById('nf-contact').value.trim();
-    if (!contact) { msg.textContent = 'Please enter your phone number or email.'; msg.className = 'msg bad'; return; }
+    const name = document.getElementById('nf-name').value.trim();
+    let phone = document.getElementById('nf-phone').value.replace(/\D/g, '');
+    if (phone.startsWith('220') && phone.length === 12) phone = phone.slice(3);
+    if (phone && phone.length !== 9) { msg.textContent = 'The phone number has 9 digits, e.g. 87x xxx xxx.'; msg.className = 'msg bad'; return; }
+    const email = document.getElementById('nf-email').value.trim();
+    if (!name) { msg.textContent = 'Please enter your name.'; msg.className = 'msg bad'; return; }
+    if (!phone && !email) { msg.textContent = 'Please enter your phone number or your email (at least one).'; msg.className = 'msg bad'; return; }
     btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
     try {
       const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/public_launch_signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
         body: JSON.stringify({
-          p_name: document.getElementById('nf-name').value, p_contact: contact,
+          p_name: name, p_phone: phone, p_email: email,
           p_send: document.getElementById('nf-send').checked, p_ride: document.getElementById('nf-ride').checked,
           p_trap: document.getElementById('nf-trap').value })
       });
