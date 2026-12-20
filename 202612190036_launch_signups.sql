@@ -8,7 +8,7 @@ begin;
 create table if not exists public.launch_signups (
   id bigint generated always as identity primary key,
   name text,
-  wants_send boolean not null default true,
+  wants_send boolean not null default false,
   wants_ride boolean not null default false,
   created_at timestamptz not null default now(),
   notified_at timestamptz
@@ -62,7 +62,7 @@ begin
    order by id limit 1;
   if v_id is null then
     insert into public.launch_signups (name, phone, email, wants_send, wants_ride)
-    values (v_name, v_phone, v_email, coalesce(p_send, true), coalesce(p_ride, false));
+    values (v_name, v_phone, v_email, coalesce(p_send, false), coalesce(p_ride, false));
   else
     update public.launch_signups
        set name = v_name,
@@ -82,7 +82,11 @@ grant execute on function public.public_launch_signup(text, text, text, boolean,
 
 commit;
 
+-- Tell the website's connection about the new function straight away.
+notify pgrst, 'reload schema';
+
 -- The list (run any time in the SQL Editor):
 select created_at::date as signed_up, name, phone, email,
-       case when wants_ride and wants_send then 'send + ride' when wants_ride then 'ride' else 'send' end as interested_in
+       case when wants_ride and wants_send then 'send + ride' when wants_ride then 'ride'
+            when wants_send then 'send' else 'just tell me' end as interested_in
   from public.launch_signups order by created_at desc;

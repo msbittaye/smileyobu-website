@@ -190,3 +190,22 @@ section { padding: 44px 0; }
 #notify-form .phone-group .cc { display: flex; align-items: center; padding: 0 12px; background: var(--cream); color: var(--navy); font-weight: 700; border-right: 1.5px solid #d9d2c3; white-space: nowrap; }
 #notify-form .phone-group input[type=tel] { border: none; flex: 1; min-width: 0; letter-spacing: .5px; }
 #notify-form .phone-group input[type=tel]:focus { outline: none; }
+
+/* FAQ */
+.faq-grid { display: grid; gap: 20px; }
+@media (min-width: 900px) { .faq-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+.faq h3 { color: var(--navy); margin: 0 0 8px; font-size: 19px; }
+.faq details { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-bottom: 8px; }
+.faq summary { cursor: pointer; padding: 12px 40px 12px 14px; font-weight: 700; color: var(--navy); list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 14px; top: 9px; font-size: 22px; color: var(--orange-dark); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 0; padding: 0 14px 14px; color: var(--muted); font-size: 16px; }
+
+/* "Where do you live?" search list */
+.area-field { position: relative; display: grid; gap: 6px; }
+.area-list { position: absolute; z-index: 20; top: 72px; left: 0; right: 0; margin: 0; padding: 4px 0; list-style: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(20,30,60,.15); max-height: 300px; overflow-y: auto; }
+.area-list li { padding: 10px 14px; cursor: pointer; color: var(--navy); }
+.area-list li:hover { background: var(--cream); }
+.area-list li.other { border-top: 1px solid var(--line); color: var(--orange-dark); font-weight: 700; }

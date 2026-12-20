@@ -22,6 +22,7 @@
       <a href="#how" class="hide-sm">How it works</a>
       <a href="#prices" class="hide-sm">Prices</a>
       <a href="#ride">Become a rider</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -52,20 +53,27 @@
     <div class="notify-box">
       <div>
         <h2>Be the first to know</h2>
-        <p class="sub">The SmileYobu app is coming soon to Google Play. Leave your phone number or email and we will tell you the day it launches.</p>
+        <p class="sub">The SmileYobu app is coming soon to Google Play (Android), with the App Store (iPhone) to follow. Leave your phone number or email and we will tell you the day it launches.</p>
       </div>
       <form id="notify-form" novalidate>
         <input type="text" name="company" id="nf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
-        <label><span>Your name</span>
-          <input type="text" id="nf-name" maxlength="80" autocomplete="name" required></label>
+        <label><span>Your full name</span>
+          <input type="text" id="nf-name" maxlength="80" autocomplete="name" placeholder="First name and surname" required></label>
         <label><span>Phone number</span>
           <span class="phone-group"><span class="cc">🇬🇲 +220</span>
           <input type="tel" id="nf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="87x xxx xxx"></span></label>
         <label><span>Email</span>
           <input type="email" id="nf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
         <p class="small hint">Fill in your phone number, your email, or both.</p>
+        <div class="area-field">
+          <label for="nf-area"><span>Where do you live? <span class="opt">(optional)</span></span></label>
+          <input type="text" id="nf-area" maxlength="60" autocomplete="off" placeholder="Start typing, e.g. Tallinding" role="combobox" aria-expanded="false" aria-controls="nf-area-list">
+          <ul id="nf-area-list" class="area-list" role="listbox" hidden></ul>
+          <input type="text" id="nf-area-other" maxlength="60" placeholder="Type the name of your area" hidden>
+        </div>
+        <p class="small hint" style="margin-top:4px"><b>What would you like?</b> Tick at least one.</p>
         <div class="checks">
-          <label class="check"><input type="checkbox" id="nf-send" checked> I want to send parcels</label>
+          <label class="check"><input type="checkbox" id="nf-send"> I want to send parcels</label>
           <label class="check"><input type="checkbox" id="nf-ride"> I want to become a rider</label>
         </div>
         <button class="btn btn-orange" type="submit" id="nf-btn">Notify me</button>
@@ -131,8 +139,9 @@
         <ul class="check">
           <li>18 years or older</li>
           <li>A valid driving licence for motorcycles</li>
-          <li>A national ID card or passport</li>
-          <li>An Android smartphone with mobile data</li>
+          <li>Gambians: a national ID card or passport</li>
+          <li>Non-Gambians: a valid residence permit (non-Gambian ID card) and a work permit</li>
+          <li>A smartphone with mobile data</li>
           <li>Your own motorbike with insurance and road licence – or ask about riding a SmileYobu motorbike</li>
           <li>A mobile money wallet or bank account for your earnings</li>
         </ul>
@@ -140,12 +149,58 @@
       <div class="card">
         <h3>How to apply</h3>
         <ol class="steps">
-          <li>Install the SmileYobu app <em>(coming soon to Google Play – <a href="#notify" onclick="document.getElementById('nf-ride').checked=true" style="color:#F59E0B">get notified</a>)</em> and create an account.</li>
+          <li>Install the SmileYobu app <em>(coming soon to Google Play and the App Store – <a href="#notify" onclick="document.getElementById('nf-ride').checked=true" style="color:#F59E0B">get notified</a>)</em> and create an account.</li>
           <li>Open <strong>Profile → Apply to ride</strong> and fill in your details, documents and photo.</li>
           <li>SmileYobu checks your application and contacts you.</li>
           <li>Once approved, switch the app to rider mode, go online and receive delivery offers near you.</li>
         </ol>
         <p style="margin-top:14px">Questions? Write to <a href="mailto:support@smileyobu.com?subject=Becoming%20a%20rider" style="color:#F59E0B">support@smileyobu.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Can't find your answer? Write to <a href="mailto:support@smileyobu.com">support@smileyobu.com</a>.</p>
+    <div class="faq-grid">
+      <div>
+        <h3>Sending a parcel</h3>
+        <details><summary>When can I start using SmileYobu?</summary><p>The app is coming soon to Google Play (Android), with the App Store (iPhone) to follow. <a href="#notify">Leave your number or email</a> and we will tell you the day it launches.</p></details>
+        <details><summary>Where do you deliver?</summary><p>Banjul, Kanifing Municipality and West Coast Region (except Foni). If the pickup or drop-off is outside this area, the app tells you before you book.</p></details>
+        <details><summary>How much does a delivery cost?</summary><p>The price depends on the road distance. You see the exact price in the app before you book – there are no hidden charges.</p></details>
+        <details><summary>How do I pay?</summary><p>Cash to the rider, Wave and other mobile money, or a bank card. You can pay now, at the pickup or at the drop-off, and change your choice until it is paid.</p></details>
+        <details><summary>Do I have to be at home to send or receive?</summary><p>No. Someone else can hand over or receive the parcel. Add their name and phone number when you book. If the recipient agrees, the rider can hand it to another person and records who received it.</p></details>
+        <details><summary>Can I send it to someone without the app?</summary><p>Yes. The recipient does not need the app. You can share a live tracking link with them by WhatsApp or SMS.</p></details>
+        <details><summary>How long will the rider wait?</summary><p>Up to 10 minutes free at the pickup and up to 10 minutes at the drop-off. After that the rider may leave.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes, free of charge until the rider has collected the parcel. If you already paid by mobile money or card, the money goes back automatically.</p></details>
+        <details><summary>What if I gave the wrong address?</summary><p>The rider can correct it in the app. Close by, the price stays the same. If the trip gets longer, you approve the new price first. If it gets shorter, you pay less automatically.</p></details>
+        <details><summary>What can't I send?</summary><p>Weapons, drugs, anything illegal, flammable or explosive items, live animals, large amounts of cash or valuables, and anything too big or heavy for a motorbike. The rider may refuse a parcel that looks unsafe or badly packed.</p></details>
+        <details><summary>Can I send food, documents or fragile items?</summary><p>Yes – documents, phones, clothes, small electronics, packed food and more. Mark fragile items as fragile when booking and pack them well.</p></details>
+        <details><summary>How do I know my parcel arrived?</summary><p>The rider takes a photo at the drop-off as proof of delivery, and you get a notification. You can see the photo in the app.</p></details>
+        <details><summary>What if my parcel is lost or damaged?</summary><p>Contact us within 48 hours through the app or by email. We look into every case and agree fair compensation when the loss or damage happened in our care.</p></details>
+        <details><summary>Can I schedule a delivery for later?</summary><p>Yes, from 1 hour to 7 days ahead, between 07:00 and 21:00.</p></details>
+        <details><summary>Can I send several parcels at once?</summary><p>Each delivery is one booking from one pickup to one drop-off. For several parcels to different places, make a booking for each.</p></details>
+        <details><summary>Is my rider safe and trustworthy?</summary><p>Every rider is checked: identity, driving licence and motorbike documents. You see the rider's name, photo and motorbike plate, follow them live, and the app has a safety button with emergency numbers.</p></details>
+      </div>
+      <div>
+        <h3>Riders</h3>
+        <details><summary>How do I become a rider?</summary><p>Install the app when it launches, open Profile → Apply to ride, and send your details and documents. SmileYobu checks them and contacts you.</p></details>
+        <details><summary>I am not Gambian. Can I ride?</summary><p>Yes, if you live and may work in The Gambia legally: you need a valid residence permit (non-Gambian ID card) and a work permit, plus a motorcycle driving licence.</p></details>
+        <details><summary>I don't have a motorbike. Can I still ride?</summary><p>Ask us about riding a SmileYobu motorbike. Places are limited.</p></details>
+        <details><summary>How much can I earn?</summary><p>You earn a share of every delivery fee. The app shows your earnings for each offer before you accept it, and your totals in Earnings.</p></details>
+        <details><summary>Can I choose my working hours?</summary><p>Yes. Go online when you want to receive offers and offline when you stop.</p></details>
+        <details><summary>Do I have to accept every offer?</summary><p>No, you can decline. Your acceptance rate is shown in the app, and a good rate helps you get more offers.</p></details>
+        <details><summary>How do I get paid?</summary><p>To your mobile money wallet or bank account. Cash you collect from customers is handed in to SmileYobu and settled with your earnings.</p></details>
+      </div>
+      <div>
+        <h3>Account and privacy</h3>
+        <details><summary>How do I sign up? Do I need an email address?</summary><p>No. You can sign up with an email and password, with your Google account, or – in the iPhone app – with your Apple ID.</p></details>
+        <details><summary>Who can see my phone number?</summary><p>Only your rider (during the delivery) and SmileYobu Dispatch. People you share a tracking link with do not see phone numbers or prices.</p></details>
+        <details><summary>Can I delete my account?</summary><p>Yes, in Profile → Request account deletion, or by email. See our <a href="privacy.html">privacy policy</a>.</p></details>
+        <details><summary>Does SmileYobu offer taxi rides or food delivery?</summary><p>Not at the moment – we deliver parcels. Tell us in the app what you would like us to offer next.</p></details>
+        <details><summary>I have a complaint or a question that is not here.</summary><p>Use Help in the app, write to <a href="mailto:support@smileyobu.com">support@smileyobu.com</a>, or call +220 866 536 508.</p></details>
       </div>
     </div>
   </div>
@@ -187,6 +242,49 @@
     phoneInput.value = d.length <= 9 && !(d.startsWith('220') && d.length > 3)
       ? [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' ') : d;
   });
+  // "Where do you live?": type to search the list; "Other" opens a box to type the name.
+  const AREAS = ["Abuko","Bakau","Bakau New Town","Bakoteh","Banjul","Banjulinding","Batokunku","Bijilo","Box Bar",
+    "Brikama","Brufut","Brusubi","Bundung","Busumbala","Campama","Cape Point","Churchill's Town","Darsilami",
+    "Dippa Kunda","Ebo Town","Fajara","Faji Kunda","Farato","Faraba Banta","Ghana Town","Gunjur","Half Die",
+    "Jabang","Jambanjelly","Jambur","Jeshwang","Jollof Town","Kanifing","Kanifing Estate","Kartong","Kembujeh",
+    "Kerr Serign","Kololi","Kotu","Kunkujang","Lamin","Latrikunda","Latrikunda Sabiji","London Corner","Madiana",
+    "Manjai Kunda","Mandinari","Mariama Kunda","Nema Kunku","New Jeshwang","New Town (Banjul)","New Yundum",
+    "Nyambai","Old Jeshwang","Old Yundum","Penyem","Pipeline","Portuguese Town","Salagi","Sanchaba","Sanyang",
+    "Serekunda","Sifoe","Sinchu Alagie","Sinchu Baliya","Soldier Town","Sukuta","Tabokoto",
+    "Tallinding","Tallinding Kunjang","Tanji","Tobacco Road","Tujereng","Wellingara","Westfield","Yarambamba","Yundum"];
+  const OTHER = "Other – my area is not on the list";
+  const areaIn = document.getElementById('nf-area'), areaList = document.getElementById('nf-area-list'),
+        areaOther = document.getElementById('nf-area-other');
+  const norm = t => t.toLowerCase().replace(/[^a-z]/g, '');
+  function showAreas() {
+    const q = norm(areaIn.value);
+    const hits = AREAS.filter(n => !q || norm(n).includes(q)).sort((a, b) => norm(b).startsWith(q) - norm(a).startsWith(q)).slice(0, 8);
+    areaList.innerHTML = '';
+    [...hits, OTHER].forEach(n => {
+      const li = document.createElement('li'); li.textContent = n; li.setAttribute('role', 'option');
+      if (n === OTHER) li.className = 'other';
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); pickArea(n); });
+      areaList.appendChild(li);
+    });
+    areaList.hidden = false; areaIn.setAttribute('aria-expanded', 'true');
+  }
+  function hideAreas() { areaList.hidden = true; areaIn.setAttribute('aria-expanded', 'false'); }
+  function pickArea(n) {
+    if (n === OTHER) { areaIn.value = 'Other'; areaOther.hidden = false; areaOther.focus(); }
+    else { areaIn.value = n; areaOther.hidden = true; areaOther.value = ''; }
+    hideAreas();
+  }
+  areaIn.addEventListener('focus', showAreas);
+  areaIn.addEventListener('input', () => { areaOther.hidden = true; showAreas(); });
+  areaIn.addEventListener('blur', () => setTimeout(hideAreas, 150));
+  areaIn.addEventListener('keydown', ev => { if (ev.key === 'Escape') hideAreas(); });
+  function areaValue() {
+    if (!areaOther.hidden) return { area: areaOther.value.trim(), other: true };
+    const t = areaIn.value.trim(); if (!t) return { area: '', other: false };
+    const hit = AREAS.find(n => norm(n) === norm(t));
+    return hit ? { area: hit, other: false } : { area: t, other: true };   // typed but not picked: keep it as "Other"
+  }
+
   const form = document.getElementById('notify-form'), msg = document.getElementById('nf-msg'), btn = document.getElementById('nf-btn');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -195,8 +293,13 @@
     if (phone.startsWith('220') && phone.length === 12) phone = phone.slice(3);
     if (phone && phone.length !== 9) { msg.textContent = 'The phone number has 9 digits, e.g. 87x xxx xxx.'; msg.className = 'msg bad'; return; }
     const email = document.getElementById('nf-email').value.trim();
-    if (!name) { msg.textContent = 'Please enter your name.'; msg.className = 'msg bad'; return; }
+    if (!name) { msg.textContent = 'Please enter your full name.'; msg.className = 'msg bad'; return; }
+    if (name.split(/\s+/).length < 2) { msg.textContent = 'Please enter your full name (first name and surname).'; msg.className = 'msg bad'; return; }
     if (!phone && !email) { msg.textContent = 'Please enter your phone number or your email (at least one).'; msg.className = 'msg bad'; return; }
+    const send = document.getElementById('nf-send').checked, ride = document.getElementById('nf-ride').checked;
+    if (!send && !ride) { msg.textContent = 'Please tick "I want to send parcels", "I want to become a rider", or both.'; msg.className = 'msg bad'; return; }
+    const where = areaValue();
+    if (!areaOther.hidden && !where.area) { msg.textContent = 'Please type the name of your area, or leave "Where do you live?" empty.'; msg.className = 'msg bad'; return; }
     btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
     try {
       const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/public_launch_signup', {
@@ -204,15 +307,18 @@
         headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
         body: JSON.stringify({
           p_name: name, p_phone: phone, p_email: email,
-          p_send: document.getElementById('nf-send').checked, p_ride: document.getElementById('nf-ride').checked,
+          p_send: send, p_ride: ride, p_area: where.area || null, p_area_other: where.other,
           p_trap: document.getElementById('nf-trap').value })
       });
       const a = await r.json().catch(() => ({}));
-      if (r.ok && a.ok) { form.reset(); document.getElementById('nf-send').checked = true; msg.className = 'msg good'; }
+      if (r.ok && a.ok) { form.reset(); areaOther.hidden = true; msg.className = 'msg good'; }
       else { msg.className = 'msg bad'; }
-      msg.textContent = a.message || (r.ok ? 'Thank you!' : 'Something went wrong. Please try again.');
+      // Show only our own friendly messages; technical errors stay in the browser console.
+      if (!r.ok) console.warn('Sign-up error', r.status, a);
+      msg.textContent = r.ok && a.message ? a.message
+        : 'Sorry, we could not save your details just now. Please try again in a few minutes, or write to support@smileyobu.com.';
     } catch (_) {
-      msg.className = 'msg bad'; msg.textContent = 'No connection. Please try again.';
+      msg.className = 'msg bad'; msg.textContent = 'No internet connection. Please check your connection and try again.';
     } finally { btn.disabled = false; btn.textContent = 'Notify me'; }
   });
 </script>
