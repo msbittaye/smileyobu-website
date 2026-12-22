@@ -55,7 +55,7 @@
         <h2>Be the first to know</h2>
         <p class="sub">The SmileYobu app is coming soon to Google Play (Android), with the App Store (iPhone) to follow. Leave your phone number or email and we will tell you the day it launches.</p>
       </div>
-      <form id="notify-form" novalidate>
+      <form id="notify-form" class="sy-form" novalidate>
         <input type="text" name="company" id="nf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
         <label><span>Your full name</span>
           <input type="text" id="nf-name" maxlength="80" autocomplete="name" placeholder="First name and surname" required></label>
@@ -149,13 +149,116 @@
       <div class="card">
         <h3>How to apply</h3>
         <ol class="steps">
-          <li>Install the SmileYobu app <em>(coming soon to Google Play and the App Store – <a href="#notify" onclick="document.getElementById('nf-ride').checked=true" style="color:#F59E0B">get notified</a>)</em> and create an account.</li>
-          <li>Open <strong>Profile → Apply to ride</strong> and fill in your details, documents and photo.</li>
+          <li><strong>Now:</strong> fill in the <a href="#apply" style="color:#F59E0B">pre-launch rider form</a> below. We contact riders before launch to meet them and check their documents.</li>
+          <li>When the app is out (Google Play and the App Store), install it, create an account and open <strong>Profile → Apply to ride</strong> to add your documents and photo.</li>
           <li>SmileYobu checks your application and contacts you.</li>
           <li>Once approved, switch the app to rider mode, go online and receive delivery offers near you.</li>
         </ol>
         <p style="margin-top:14px">Questions? Write to <a href="mailto:support@smileyobu.com?subject=Becoming%20a%20rider" style="color:#F59E0B">support@smileyobu.com</a>.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="apply" class="apply">
+  <div class="wrap">
+    <div class="notify-box">
+      <div>
+        <h2>Pre-launch rider application</h2>
+        <p class="sub">Want to ride with SmileYobu? Tell us about yourself now. We are building our first team of riders and will contact you before launch.</p>
+        <ul class="apply-points">
+          <li>It takes about 3 minutes.</li>
+          <li>No documents needed yet – we check them when we meet you.</li>
+          <li>Riders in Banjul, Kanifing Municipality and West Coast Region (except Foni).</li>
+          <li>This is not yet a job offer: we contact riders in the areas where we start first.</li>
+        </ul>
+      </div>
+      <form id="rider-form" class="sy-form" novalidate>
+        <input type="text" name="company" id="rf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
+        <h3 class="fs">Your details</h3>
+        <label><span>Your full name</span>
+          <input type="text" id="rf-name" maxlength="80" autocomplete="name" placeholder="First name and surname"></label>
+        <label><span>Phone number</span>
+          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
+          <input type="tel" id="rf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="87x xxx xxx"></span></label>
+        <label class="check"><input type="checkbox" id="rf-whatsapp" checked> This number is on WhatsApp</label>
+        <label><span>Email <span class="opt">(optional)</span></span>
+          <input type="email" id="rf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
+        <div class="area-field">
+          <label for="rf-area"><span>Where do you live?</span></label>
+          <input type="text" id="rf-area" maxlength="60" autocomplete="off" placeholder="Start typing, e.g. Tallinding" role="combobox" aria-expanded="false" aria-controls="rf-area-list">
+          <ul id="rf-area-list" class="area-list" role="listbox" hidden></ul>
+          <input type="text" id="rf-area-other" maxlength="60" placeholder="Type the name of your area" hidden>
+        </div>
+        <label class="check"><input type="checkbox" id="rf-adult"> I am 18 years or older</label>
+        <fieldset class="q" id="rf-nationality-q"><legend>Nationality </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="nationality" value="gambian"> Gambian</label>
+            <label class="check"><input type="radio" name="nationality" value="non_gambian"> Non-Gambian</label>
+          </div></fieldset>
+        <fieldset class="q" id="rf-docs-q"><legend>Your documents <span class="opt">(tick what you have now)</span></legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="docs" value="id"> National ID card or passport</label>
+            <label class="check"><input type="checkbox" name="docs" value="residence"> Residence permit (non-Gambian ID card)</label>
+            <label class="check"><input type="checkbox" name="docs" value="work_permit"> Work permit</label>
+          </div></fieldset>
+        <h3 class="fs">Motorbike and experience</h3>
+        <fieldset class="q" id="rf-licence-q"><legend>Motorcycle driving licence </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="licence" value="yes"> Yes, I have one</label>
+            <label class="check"><input type="radio" name="licence" value="applied"> I have applied for it</label>
+            <label class="check"><input type="radio" name="licence" value="no"> Not yet</label>
+          </div></fieldset>
+        <fieldset class="q" id="rf-bike-q"><legend>Motorbike </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="bike" value="own"> I have my own motorbike</label>
+            <label class="check"><input type="radio" name="bike" value="access"> I can use a family or friend's motorbike</label>
+            <label class="check"><input type="radio" name="bike" value="need"> I need a motorbike (interested in a SmileYobu motorbike)</label>
+          </div></fieldset>
+        <fieldset class="q" hidden id="rf-bike_papers-q"><legend>Is your motorbike insured and road-licensed? </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="bike_papers" value="yes"> Yes</label>
+            <label class="check"><input type="radio" name="bike_papers" value="expired"> Not up to date</label>
+            <label class="check"><input type="radio" name="bike_papers" value="no"> No</label>
+          </div></fieldset>
+        <fieldset class="q" id="rf-experience-q"><legend>How long have you been riding a motorbike? </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="experience" value="lt1"> Less than 1 year</label>
+            <label class="check"><input type="radio" name="experience" value="1to3"> 1–3 years</label>
+            <label class="check"><input type="radio" name="experience" value="gt3"> More than 3 years</label>
+          </div></fieldset>
+        <fieldset class="q" id="rf-deliveries-q"><legend>Have you done deliveries before? </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="deliveries" value="app"> Yes, with a delivery app</label>
+            <label class="check"><input type="radio" name="deliveries" value="business"> Yes, for a shop or business</label>
+            <label class="check"><input type="radio" name="deliveries" value="no"> No, this would be my first time</label>
+          </div></fieldset>
+        <fieldset class="q" id="rf-smartphone-q"><legend>Your smartphone </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="smartphone" value="android"> Android</label>
+            <label class="check"><input type="radio" name="smartphone" value="iphone"> iPhone</label>
+            <label class="check"><input type="radio" name="smartphone" value="none"> I don't have a smartphone yet</label>
+          </div></fieldset>
+        <h3 class="fs">Availability</h3>
+        <fieldset class="q" id="rf-availability-q"><legend>How much would you like to ride? </legend>
+          <div class="checks">
+            <label class="check"><input type="radio" name="availability" value="full"> Full-time</label>
+            <label class="check"><input type="radio" name="availability" value="part"> Part-time</label>
+            <label class="check"><input type="radio" name="availability" value="weekends"> Weekends only</label>
+          </div></fieldset>
+        <fieldset class="q" id="rf-times-q"><legend>Which times suit you? <span class="opt">(tick all that apply)</span></legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="times" value="morning"> Morning (07:00–12:00)</label>
+            <label class="check"><input type="checkbox" name="times" value="afternoon"> Afternoon (12:00–17:00)</label>
+            <label class="check"><input type="checkbox" name="times" value="evening"> Evening (17:00–21:00)</label>
+          </div></fieldset>
+        <label><span>Anything else you want us to know? <span class="opt">(optional)</span></span>
+          <textarea id="rf-note" maxlength="500" rows="3" placeholder="e.g. languages you speak, areas you know well"></textarea></label>
+        <label class="check consent"><input type="checkbox" id="rf-consent"> SmileYobu may contact me about riding. I understand this is not yet a job offer.</label>
+        <button class="btn btn-orange" type="submit" id="rf-btn">Send my application</button>
+        <p class="small">We only use this to build our rider team. See our <a href="privacy.html">privacy policy</a>.</p>
+        <p class="msg" id="rf-msg" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -186,7 +289,7 @@
       </div>
       <div>
         <h3>Riders</h3>
-        <details><summary>How do I become a rider?</summary><p>Install the app when it launches, open Profile → Apply to ride, and send your details and documents. SmileYobu checks them and contacts you.</p></details>
+        <details><summary>How do I become a rider?</summary><p>Fill in the <a href="#apply">pre-launch rider application</a> now – we contact riders before launch. When the app is out, you also apply in the app (Profile → Apply to ride) with your documents and photo.</p></details>
         <details><summary>I am not Gambian. Can I ride?</summary><p>Yes, if you live and may work in The Gambia legally: you need a valid residence permit (non-Gambian ID card) and a work permit, plus a motorcycle driving licence.</p></details>
         <details><summary>I don't have a motorbike. Can I still ride?</summary><p>Ask us about riding a SmileYobu motorbike. Places are limited.</p></details>
         <details><summary>How much can I earn?</summary><p>You earn a share of every delivery fee. The app shows your earnings for each offer before you accept it, and your totals in Earnings.</p></details>
@@ -233,52 +336,65 @@
   // "Get notified at launch" → Supabase (the website can only add a sign-up, never read the list).
   const SUPABASE_URL = "https://bvktrpyefynrjqrabxas.supabase.co";
   const SUPABASE_KEY = "sb_publishable_k9_Wif9ce-NiHOL6DQx4AA_kv_vKTm9";   // Supabase → Settings → API Keys → Publishable key (public, safe here)
-  // Phone: digits only, shown as "872 874 494" while typing (a pasted +220 is removed).
-  const phoneInput = document.getElementById('nf-phone');
-  phoneInput.addEventListener('input', () => {
-    let d = phoneInput.value.replace(/\D/g, '').replace(/^00/, '');
-    d = d.slice(0, d.startsWith('220') ? 12 : 9);           // allow a typed or pasted 220 in front
-    if (d.startsWith('220') && d.length === 12) d = d.slice(3);
-    phoneInput.value = d.length <= 9 && !(d.startsWith('220') && d.length > 3)
-      ? [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' ') : d;
-  });
   // "Where do you live?": type to search the list; "Other" opens a box to type the name.
   // [name shown, extra search words: ward and other names]
   const AREAS = [["Abuko"],["Bafuloto","Kembujeh"],["Bajiran","Marakissa"],["Bakary Sambouya","Marakissa"],["Bakau","Bakau Wasulun Bakau_Cape Point"],["Bakau Cape Point","Bakau_Cape Point Cape Point"],["Bakau New Town","Bakau Bakau New Town_Fajara Bakau_Cape Point"],["Bakoteh"],["Banjul Central","Banjul Banjul (city centre) New Town (Banjul) New Town East New Town West Soldier Town"],["Banjul North","Banjul Box Bar Campama Crab Island"],["Banjul South","Banjul Half Die Jollof Town Portuguese Town"],["Banjulinding","Banjulnding"],["Banyaka","Sanyang"],["Bartez"],["Basori","Giboro"],["Batokunku / Bato Kunku","Bato Kunku Sanyang"],["Berending (Kombo East)","Berending Pirang"],["Berending (Kombo South)","Berending Kartong"],["Berending Kobong (Kombo East)","Berending (Kombo East) Berending Kobong Pirang"],["Bessending","Kafuta"],["Bijilo"],["Bonsa","Nyambai"],["Bontokoto","Pirang"],["Bontokuta","Pirang"],["Brikama Babagalleh","Brikama Nyambai"],["Brikama Bojang Kunda","Brikama Suba"],["Brikama Darsilameh","Brikama Suba"],["Brikama Darul Khairu","Brikama Kembujeh"],["Brikama Dewruw","Brikama Suba"],["Brikama Gidda","Brikama Suba"],["Brikama Hawla Kunda","Brikama Suba"],["Brikama Jamisa","Brikama Nyambai"],["Brikama Kabafita","Brikama Kembujeh"],["Brikama Mansaring-Su","Brikama Suba"],["Brikama Missira","Brikama Kembujeh"],["Brikama Nema Geebungoto","Brikama Nyambai"],["Brikama Nema Taba","Brikama Nyambai"],["Brikama New Bojang Kunda","Brikama Marakissa"],["Brikama Newtown North","Brikama Nyambai"],["Brikama Newtown South","Brikama Suba"],["Brikama Nyambai Jambar Sanneh","Brikama Nyambai"],["Brikama Persevarance","Brikama Suba"],["Brikama Sanchaba","Brikama Suba"],["Brikama Sanneh Kunda","Brikama Suba"],["Brikama Santo Su","Brikama Suba"],["Brikama Suma Kunda","Brikama Suba"],["Brikama Wellingara","Kembujeh"],["Brufut"],["Brufut Garden","Brufut"],["Brufut Medina","Brufut"],["Brusubi / Brusubi Estate","Brufut Brusubi Estate"],["Bundung","Six Junction Six Junction (Bundung)"],["Bundungka Kunda","Bantaba_Borehole Bundung Bundung / Bundungka Kunda Six Junction"],["Bunkilling Manjago","Sanyang"],["Busumbala","Banjulnding"],["Busura","Marakissa"],["Churchill's Town"],["Daranka (Lamin)","Daranka Lamin"],["Darsilami / Darsilameh","Darsilameh Marakissa"],["Deya Besenti","Deya Sanyang"],["Deya Grrugory","Deya Sanyang"],["Deya Manchi","Deya Sanyang"],["Deya Nyima","Deya Sanyang"],["Dimbaya","Marakissa"],["Dippa Kunda / Dippakunda","Dippa Kunda Manjai Kunda"],["Duwasu","Giboro"],["Ebo Town","Ebo Town / Eboe Town New Jeshwang and Ebo Town"],["Faala Banding","Faala Sanyang"],["Faala Baniob","Faala Sanyang"],["Faala Bayacha","Faala Sanyang"],["Fajara","Bakau New Town_Fajara"],["Faji Kunda / Fajikunda","Faji Kunda"],["Fara Kunku","Sanyang"],["Faraba Banta","Kafuta"],["Faraba Banta Jalikassa","Faraba Banta Kafuta"],["Faraba Kairaba","Kafuta"],["Faraba Sutu","Kafuta"],["Farato","Sanyang"],["Farato Bojang Kunda","Kembujeh"],["Fufo","Giboro"],["Galloya","Kembujeh"],["Ghana Town / Brufut Ghana Town","Brufut Brufut Ghana Town"],["Giboro Koto","Giboro"],["Giboro Kuta","Giboro"],["Gidda","Giboro"],["Gidda Bajonki","Giboro"],["Gunjur"],["Gunjur Kulkochi","Gunjur"],["Gunjur Kunkujang","Kartong"],["Hamdalai","Kafuta"],["Jabang"],["Jalambang","Nyambai"],["Jalambantang","Marakissa"],["Jambanjelly","Sanyang"],["Jambur","Sanyang"],["Jamwelly (near Jabang)","Jabang Jamwelly"],["Jamwelly (near Marakissa)","Jamwelly Marakissa"],["Jenung Kunda","Giboro"],["Kabekel","Marakissa"],["Kachumeh","Gunjur"],["Kafuta"],["Kafuta Tumbung","Kafuta"],["Kajabang","Gunjur"],["Kangiraba","Kafuta"],["Kanifing","Latrikunda /Kanifing"],["Kanifing Estate","Kanifing"],["Kanifing Industrial Area","Kanifing"],["Kartong"],["Kassa Kunda","Nyambai"],["Kembujeh"],["Kenending Saibel","Sanyang"],["Kerewan (Lamin)","Kerewan Lamin"],["Kerr Serign","Bijilo Kerr Serign / Ker Serign"],["Kitty / Kiti","Kitty Marakissa"],["Kololi","Senegambia / Kololi"],["Kotu","Kololi Manjai Kunda"],["Kubariko","Lamin"],["Kubuneh","Kembujeh"],["Kuloro","Pirang"],["Kunkujang Jamanka","Giboro"],["Kunkujang Jataya","Lamin"],["Kunkujang Keitaya"],["Kunkujang Mariama","Sanyang"],["Labbakoreh","Jabang"],["Lamin"],["Latrikunda Sabiji / Latri Kunda Sabiji","Latrikunda Sabiji Sabiji"],["Latrikunda Yiringanya","Dippa Kunda Latri Kunda Yiringanya Latrikunda Yiringanya / Latri Kunda"],["Latriya","Jabang"],["Latriya Bantambilo","Jabang"],["London Corner","Serekunda London Corner"],["Madiana","Brufut"],["Madina Alagie Gai","Sanyang"],["Madina Salaam / Medina Salaam","Kartong Madina Salaam"],["Madina Talokoto","Giboro"],["Mahmuda","Mamuda / Mahmuda Sanyang"],["Makumbaya","Lamin"],["Mandina Ba / Madina Ba","Giboro Mandina Ba"],["Mandinaring / Mandinari","Lamin Mandinaring"],["Manduar","Marakissa"],["Manjai Kunda / Manjai","Manjai Kunda"],["Marakissa"],["Mariama Kunda","Jabang"],["Medina Salanding / Madina Salanding","Marakissa Medina Salanding"],["Missiranding","Giboro"],["Naneto Siwon","Marakissa"],["Ndimbuya Rumba","Sanyang"],["Nema Fula Kunda","Sanyang"],["Nema Kunku","Wellingara_Nema"],["New Jeshwang","New Jeshwang and Ebo Town"],["New Yundum / Yundum Kuta","Banjulnding Yundum Kuta/ New Yundum"],["Nigie","Giboro"],["Nyambai"],["Nyantang Faraba","Gunjur"],["Nyofelleh / Nyoffeleh","Kartong Nyoffeleh"],["Nyonfelleh Medina / Busuranding","Nyambai Nyonfelleh Medina (Busuranding)"],["Old Jeshwang"],["Old Yundum / Yundum Koto","Jabang Yundum Koto/Old Yundum"],["Omorto","Giboro"],["Pacholling Manga","Sanyang"],["Penyem","Marakissa"],["Pipeline","Kanifing Latrikunda / Pipeline"],["Pirang"],["Salagi"],["Sambuya Amisong","Gunjur"],["Sambuya Konoto","Gunjur"],["Sanchaba Sulay Jobe / Sanchaba","Bijilo Sanchaba Sulay Jobe"],["Sandally","Kartong"],["Sansanding","Sanyang"],["Sanyang"],["Sanyanga","Kafuta"],["Sare Biji","Sanyang"],["Serekunda / Serrekunda","Bartez Serekunda"],["Serekunda Nding","Kembujeh"],["Sifoe / Siffoe","Kartong Siffoe"],["Sinchu Alagie","Kunkujang Keitaya"],["Sinchu Balia / Sinchu Baliya","Kunkujang Keitaya Sinchu Balia"],["Sinchu Sorry","Kunkujang Keitaya"],["Sinchu Wellingara (Sinchu Alagie) (Kombo East)","Giboro Sinchu Wellingara"],["Sinchu Wuri","Kartong"],["Sohm","Giboro"],["Sotokoi (Kombo East)","Kafuta Sotokoi Sotokoi / Sotokoe (Kombo East)"],["Sotokoi (near Brufut)","Brufut Sotokoi Sotokoi / Sotokoe (near Brufut)"],["Sotokoi Allatentu","Brufut Sotokoi / Sotokoe (near Brufut)"],["Sukuta","Brufut"],["Suma Kunda Koto","Kafuta"],["Tabokoto (Kombo South)","Gunjur Tabokoto"],["Taibatou Kuta","Nyambai"],["Tallinding","Talinding North Talinding South Tallinding / Talinding Tallinding Kunjang Tallinding North Tallinding South"],["Tanene","Kafuta"],["Tanjeh","Sanyang Tanji / Tanjeh"],["Tawuto","Jabang"],["Tintinto","Sanyang"],["Tranquil","Brufut"],["Tuba Kuta","Giboro"],["Tujereng","Sanyang Tujereng / Tujering"],["Tujereng Estate","Sanyang"],["Tumani Tenda","Kafuta"],["Tunjina","Pirang"],["Wellingara","Wellingara_Nema"],["Wullinkamma","Brufut"],["Ya Faye Ya","Sanyang"],["Yuna","Jabang"]];
   const OTHER = "Other – my area is not on the list";
-  const areaIn = document.getElementById('nf-area'), areaList = document.getElementById('nf-area-list'),
-        areaOther = document.getElementById('nf-area-other');
   const norm = t => t.toLowerCase().replace(/[^a-z]/g, '');
-  function showAreas() {
-    const q = norm(areaIn.value);
-    const hits = AREAS.filter(([n, k]) => !q || norm(n + ' ' + (k || '')).includes(q))
-      .sort((a, b) => (norm(b[0]).startsWith(q) - norm(a[0]).startsWith(q)) || (norm(b[0]).includes(q) - norm(a[0]).includes(q)))
-      .slice(0, 8).map(x => x[0]);
-    areaList.innerHTML = '';
-    [...hits, OTHER].forEach(n => {
-      const li = document.createElement('li'); li.textContent = n; li.setAttribute('role', 'option');
-      if (n === OTHER) li.className = 'other';
-      li.addEventListener('mousedown', ev => { ev.preventDefault(); pickArea(n); });
-      areaList.appendChild(li);
+  // Type-to-search area box; "Other" opens a box to type the name. Used by both forms.
+  function areaPicker(prefix) {
+    const inp = document.getElementById(prefix + '-area'), list = document.getElementById(prefix + '-area-list'),
+          other = document.getElementById(prefix + '-area-other');
+    function show() {
+      const q = norm(inp.value);
+      const hits = AREAS.filter(([n, k]) => !q || norm(n + ' ' + (k || '')).includes(q))
+        .sort((a, b) => (norm(b[0]).startsWith(q) - norm(a[0]).startsWith(q)) || (norm(b[0]).includes(q) - norm(a[0]).includes(q)))
+        .slice(0, 8).map(x => x[0]);
+      list.innerHTML = '';
+      [...hits, OTHER].forEach(n => {
+        const li = document.createElement('li'); li.textContent = n; li.setAttribute('role', 'option');
+        if (n === OTHER) li.className = 'other';
+        li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(n); });
+        list.appendChild(li);
+      });
+      list.hidden = false; inp.setAttribute('aria-expanded', 'true');
+    }
+    function hide() { list.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
+    function pick(n) {
+      if (n === OTHER) { inp.value = 'Other'; other.hidden = false; other.focus(); }
+      else { inp.value = n; other.hidden = true; other.value = ''; }
+      hide();
+    }
+    inp.addEventListener('focus', show);
+    inp.addEventListener('input', () => { other.hidden = true; show(); });
+    inp.addEventListener('blur', () => setTimeout(hide, 150));
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Escape') hide(); });
+    return {
+      otherOpen: () => !other.hidden,
+      reset: () => { other.hidden = true; other.value = ''; },
+      value() {
+        if (!other.hidden) return { area: other.value.trim(), other: true };
+        const t = inp.value.trim(); if (!t) return { area: '', other: false };
+        const hit = (AREAS.find(([n]) => norm(n) === norm(t)) || [])[0];
+        return hit ? { area: hit, other: false } : { area: t, other: true };   // typed but not picked: keep it as "Other"
+      }
+    };
+  }
+  // Phone boxes: digits only, shown as "872 874 494" while typing (a pasted +220 is removed).
+  function phoneBox(el) {
+    el.addEventListener('input', () => {
+      let d = el.value.replace(/\D/g, '').replace(/^00/, '');
+      d = d.slice(0, d.startsWith('220') ? 12 : 9);
+      if (d.startsWith('220') && d.length === 12) d = d.slice(3);
+      el.value = d.length <= 9 && !(d.startsWith('220') && d.length > 3)
+        ? [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' ') : d;
     });
-    areaList.hidden = false; areaIn.setAttribute('aria-expanded', 'true');
   }
-  function hideAreas() { areaList.hidden = true; areaIn.setAttribute('aria-expanded', 'false'); }
-  function pickArea(n) {
-    if (n === OTHER) { areaIn.value = 'Other'; areaOther.hidden = false; areaOther.focus(); }
-    else { areaIn.value = n; areaOther.hidden = true; areaOther.value = ''; }
-    hideAreas();
-  }
-  areaIn.addEventListener('focus', showAreas);
-  areaIn.addEventListener('input', () => { areaOther.hidden = true; showAreas(); });
-  areaIn.addEventListener('blur', () => setTimeout(hideAreas, 150));
-  areaIn.addEventListener('keydown', ev => { if (ev.key === 'Escape') hideAreas(); });
-  function areaValue() {
-    if (!areaOther.hidden) return { area: areaOther.value.trim(), other: true };
-    const t = areaIn.value.trim(); if (!t) return { area: '', other: false };
-    const hit = (AREAS.find(([n]) => norm(n) === norm(t)) || [])[0];
-    return hit ? { area: hit, other: false } : { area: t, other: true };   // typed but not picked: keep it as "Other"
-  }
+  const phoneDigits = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('220') && d.length === 12) d = d.slice(3); return d; };
+  const NO_SAVE = 'Sorry, we could not save your details just now. Please try again in a few minutes, or write to support@smileyobu.com.';
+  const NO_NET = 'No internet connection. Please check your connection and try again.';
+  const nfArea = areaPicker('nf');
+  phoneBox(document.getElementById('nf-phone'));
 
   const form = document.getElementById('notify-form'), msg = document.getElementById('nf-msg'), btn = document.getElementById('nf-btn');
   form.addEventListener('submit', async (e) => {
@@ -293,8 +409,8 @@
     if (!phone && !email) { msg.textContent = 'Please enter your phone number or your email (at least one).'; msg.className = 'msg bad'; return; }
     const send = document.getElementById('nf-send').checked, ride = document.getElementById('nf-ride').checked;
     if (!send && !ride) { msg.textContent = 'Please tick "I want to send parcels", "I want to become a rider", or both.'; msg.className = 'msg bad'; return; }
-    const where = areaValue();
-    if (!areaOther.hidden && !where.area) { msg.textContent = 'Please type the name of your area, or leave "Where do you live?" empty.'; msg.className = 'msg bad'; return; }
+    const where = nfArea.value();
+    if (nfArea.otherOpen() && !where.area) { msg.textContent = 'Please type the name of your area, or leave "Where do you live?" empty.'; msg.className = 'msg bad'; return; }
     btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
     try {
       const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/public_launch_signup', {
@@ -306,7 +422,7 @@
           p_trap: document.getElementById('nf-trap').value })
       });
       const a = await r.json().catch(() => ({}));
-      if (r.ok && a.ok) { form.reset(); areaOther.hidden = true; msg.className = 'msg good'; }
+      if (r.ok && a.ok) { form.reset(); nfArea.reset(); msg.className = 'msg good'; }
       else { msg.className = 'msg bad'; }
       // Show only our own friendly messages; technical errors stay in the browser console.
       if (!r.ok) console.warn('Sign-up error', r.status, a);
@@ -315,6 +431,68 @@
     } catch (_) {
       msg.className = 'msg bad'; msg.textContent = 'No internet connection. Please check your connection and try again.';
     } finally { btn.disabled = false; btn.textContent = 'Notify me'; }
+  });
+  // Pre-launch rider application → Supabase (the website can only add an application, never read the list).
+  const rfArea = areaPicker('rf');
+  phoneBox(document.getElementById('rf-phone'));
+  const rform = document.getElementById('rider-form'), rmsg = document.getElementById('rf-msg'), rbtn = document.getElementById('rf-btn');
+  const one = n => (rform.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
+  const many = n => [...rform.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value);
+  // Show only the documents that fit the nationality, and the papers question only for own/borrowed bikes.
+  function refresh() {
+    const nat = one('nationality');
+    rform.querySelectorAll('input[name="docs"]').forEach(x => {
+      const show = !nat || (nat === 'gambian' ? x.value === 'id' : x.value !== 'id');
+      x.closest('label').hidden = !show; if (!show) x.checked = false;
+    });
+    const b = one('bike'); const papers = document.getElementById('rf-bike_papers-q');
+    papers.hidden = !(b === 'own' || b === 'access');
+    if (papers.hidden) papers.querySelectorAll('input').forEach(x => x.checked = false);
+  }
+  rform.addEventListener('change', refresh); refresh();
+  function bad(text, focusId) {
+    rmsg.textContent = text; rmsg.className = 'msg bad';
+    const el = focusId && document.getElementById(focusId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  rform.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('rf-name').value.trim();
+    const phone = phoneDigits(document.getElementById('rf-phone').value);
+    const email = document.getElementById('rf-email').value.trim();
+    const where = rfArea.value();
+    if (name.split(/\s+/).length < 2) return bad('Please enter your full name (first name and surname).', 'rf-name');
+    if (phone.length !== 9) return bad('Please enter your phone number – 9 digits, e.g. 87x xxx xxx.', 'rf-phone');
+    if (!where.area) return bad('Please tell us where you live.', 'rf-area');
+    if (!document.getElementById('rf-adult').checked) return bad('Riders must be 18 years or older.', 'rf-adult');
+    const need = [['nationality', 'your nationality'], ['licence', 'your driving licence'], ['bike', 'the motorbike question'],
+                  ['experience', 'your riding experience'], ['deliveries', 'your delivery experience'],
+                  ['smartphone', 'your smartphone'], ['availability', 'how much you would like to ride']];
+    for (const [n, label] of need) if (!one(n)) return bad('Please answer: ' + label + '.', 'rf-' + n + '-q');
+    if (!document.getElementById('rf-bike_papers-q').hidden && !one('bike_papers')) return bad('Please answer: is the motorbike insured and road-licensed?', 'rf-bike_papers-q');
+    if (!many('times').length) return bad('Please tick at least one time that suits you.', 'rf-times-q');
+    if (!document.getElementById('rf-consent').checked) return bad('Please tick the last box so we may contact you.', 'rf-consent');
+    rbtn.disabled = true; rbtn.textContent = 'Sending…'; rmsg.textContent = '';
+    try {
+      const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/public_rider_interest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
+        body: JSON.stringify({ p: {
+          name, phone, email, whatsapp: document.getElementById('rf-whatsapp').checked,
+          area: where.area, area_other: where.other, adult: true,
+          nationality: one('nationality'), docs: many('docs'), licence: one('licence'), bike: one('bike'),
+          bike_papers: one('bike_papers'), experience: one('experience'), deliveries: one('deliveries'),
+          smartphone: one('smartphone'), availability: one('availability'), times: many('times'),
+          note: document.getElementById('rf-note').value.trim(), consent: true,
+          trap: document.getElementById('rf-trap').value } })
+      });
+      const a = await r.json().catch(() => ({}));
+      if (!r.ok) console.warn('Rider application error', r.status, a);
+      if (r.ok && a.ok) { rform.reset(); rfArea.reset(); refresh(); rmsg.className = 'msg good'; }
+      else rmsg.className = 'msg bad';
+      rmsg.textContent = r.ok && a.message ? a.message : NO_SAVE;
+    } catch (_) { rmsg.className = 'msg bad'; rmsg.textContent = NO_NET; }
+    finally { rbtn.disabled = false; rbtn.textContent = 'Send my application'; }
   });
 </script>
 </body>

@@ -1,8 +1,26 @@
--- SmileYobu · SQL 037: launch sign-ups – "Where do you live?" (optional) and at least one choice
+-- SmileYobu · SQL 037 (complete – works with or without SQL 036): launch sign-ups – "Where do you live?" (optional) and at least one choice
 -- (send parcels and/or become a rider). Run once in the SQL Editor. Safe to run again.
 -- The list and the statistics: see the two queries at the bottom (save them as snippets).
 
 begin;
+
+-- The sign-up table (also created here, in case SQL 036 was not run in this project).
+create table if not exists public.launch_signups (
+  id bigint generated always as identity primary key,
+  name text,
+  phone text,
+  email text,
+  wants_send boolean not null default false,
+  wants_ride boolean not null default false,
+  created_at timestamptz not null default now(),
+  notified_at timestamptz
+);
+alter table public.launch_signups add column if not exists phone text;
+alter table public.launch_signups add column if not exists email text;
+create unique index if not exists launch_signups_phone_uidx on public.launch_signups (phone) where phone is not null;
+create unique index if not exists launch_signups_email_uidx on public.launch_signups (email) where email is not null;
+alter table public.launch_signups enable row level security;   -- no policies: not readable from phones or the website
+drop function if exists public.public_launch_signup(text, text, boolean, boolean, text);
 
 alter table public.launch_signups add column if not exists area text;               -- settlement name
 alter table public.launch_signups add column if not exists area_is_other boolean not null default false;  -- typed by hand ("Other")
