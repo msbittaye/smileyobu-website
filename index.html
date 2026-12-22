@@ -167,7 +167,7 @@
         <h2>Pre-launch rider application</h2>
         <p class="sub">Want to ride with SmileYobu? Tell us about yourself now. We are building our first team of riders and will contact you before launch.</p>
         <ul class="apply-points">
-          <li>It takes about 2 minutes – just tap your answers.</li>
+          <li>It takes about 2 minutes.</li>
           <li>No documents needed yet – we check them when we meet you.</li>
           <li>No WhatsApp? No problem – we call or send an SMS.</li>
           <li>Riders in Banjul, Kanifing Municipality and West Coast Region (except Foni).</li>
@@ -201,38 +201,47 @@
         <fieldset class="q" id="rf-nationality-q"><legend>Nationality</legend>
           <div class="chips"><label class="chip"><input type="radio" name="nationality" value="gambian"><span>Gambian</span></label><label class="chip"><input type="radio" name="nationality" value="non_gambian"><span>Non-Gambian</span></label></div>
         </fieldset>
-        <fieldset class="q" id="rf-docs-q" hidden><legend>Documents you have now</legend>
-          <div class="chips"><label class="chip"><input type="checkbox" name="docs" value="id"><span>National ID or passport</span></label><label class="chip"><input type="checkbox" name="docs" value="residence"><span>Residence permit</span></label><label class="chip"><input type="checkbox" name="docs" value="work_permit"><span>Work permit</span></label></div>
+        <fieldset class="q" id="rf-docs-q" hidden><legend>Which documents do you have now? <span class="opt">(tick all you have)</span></legend>
+          <div class="ticks">
+            <label class="check"><input type="checkbox" name="docs" value="id"> National ID card or passport</label>
+            <label class="check"><input type="checkbox" name="docs" value="residence"> Residence permit (non-Gambian ID card)</label>
+            <label class="check"><input type="checkbox" name="docs" value="work_permit"> Work permit</label>
+          </div>
         </fieldset>
-        <fieldset class="q" id="rf-licence-q"><legend>Motorcycle driving licence</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="licence" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="licence" value="applied"><span>Applied for it</span></label><label class="chip"><input type="radio" name="licence" value="no"><span>Not yet</span></label></div>
-        </fieldset>
-        <fieldset class="q" id="rf-bike-q"><legend>Motorbike</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="bike" value="own"><span>My own</span></label><label class="chip"><input type="radio" name="bike" value="access"><span>Family or friend's</span></label><label class="chip"><input type="radio" name="bike" value="need"><span>I need one</span></label></div>
-        </fieldset>
-        <fieldset class="q" id="rf-bike_papers-q" hidden><legend>Is it insured and road-licensed?</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="bike_papers" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="bike_papers" value="expired"><span>Not up to date</span></label><label class="chip"><input type="radio" name="bike_papers" value="no"><span>No</span></label></div>
-        </fieldset>
-        <fieldset class="q" id="rf-experience-q"><legend>Riding experience</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="experience" value="lt1"><span>Under 1 year</span></label><label class="chip"><input type="radio" name="experience" value="1to3"><span>1–3 years</span></label><label class="chip"><input type="radio" name="experience" value="gt3"><span>Over 3 years</span></label></div>
-        </fieldset>
+        <label id="rf-licence-q"><span>Do you have a motorcycle driving licence?</span>
+          <select name="licence" id="rf-licence"><option value="">Choose…</option><option value="yes">Yes, I have one</option><option value="applied">I have applied for it</option><option value="no">Not yet</option></select></label>
+        <label id="rf-bike-q"><span>Do you have a motorbike?</span>
+          <select name="bike" id="rf-bike"><option value="">Choose…</option><option value="own">Yes, my own motorbike</option><option value="access">I can use a family member's or friend's motorbike</option><option value="need">No, I need a motorbike</option></select></label>
+        <label id="rf-bike_papers-q" hidden><span>Is the motorbike insured and road-licensed?</span>
+          <select name="bike_papers" id="rf-bike_papers"><option value="">Choose…</option><option value="yes">Yes</option><option value="expired">Yes, but not up to date</option><option value="no">No</option></select></label>
+        <label id="rf-experience-q"><span>How long have you been riding a motorbike?</span>
+          <select name="experience" id="rf-experience"><option value="">Choose…</option><option value="lt1">Less than 1 year</option><option value="1to3">1 to 3 years</option><option value="gt3">More than 3 years</option></select></label>
         <fieldset class="q" id="rf-deliveries-q"><legend>Have you done deliveries before? <span class="opt">(tick all that apply)</span></legend>
-          <div class="chips"><label class="chip"><input type="checkbox" name="deliveries" value="app"><span>With a delivery app</span></label><label class="chip"><input type="checkbox" name="deliveries" value="company"><span>For a company or employer</span></label><label class="chip"><input type="checkbox" name="deliveries" value="own"><span>For my own business</span></label><label class="chip"><input type="checkbox" name="deliveries" value="no"><span>No, never</span></label></div>
+          <div class="ticks">
+            <label class="check"><input type="checkbox" name="deliveries" value="app"> Yes, with a delivery app</label>
+            <label class="check"><input type="checkbox" name="deliveries" value="company"> Yes, for a company or employer</label>
+            <label class="check"><input type="checkbox" name="deliveries" value="own"> Yes, for my own business</label>
+            <label class="check"><input type="checkbox" name="deliveries" value="no"> No, never</label>
+          </div>
         </fieldset>
-        <fieldset class="q" id="rf-phones-q"><legend>Phone <span class="opt">(tick all you have)</span></legend>
-          <div class="chips"><label class="chip"><input type="checkbox" name="phones" value="android"><span>Android</span></label><label class="chip"><input type="checkbox" name="phones" value="iphone"><span>iPhone</span></label><label class="chip"><input type="checkbox" name="phones" value="simple"><span>Simple phone (calls and SMS)</span></label><label class="chip"><input type="checkbox" name="phones" value="none"><span>No smartphone yet</span></label></div>
+        <fieldset class="q" id="rf-phones-q"><legend>Which phone do you have? <span class="opt">(tick all you have)</span></legend>
+          <div class="ticks">
+            <label class="check"><input type="checkbox" name="phones" value="android"> Android smartphone</label>
+            <label class="check"><input type="checkbox" name="phones" value="iphone"> iPhone</label>
+            <label class="check"><input type="checkbox" name="phones" value="simple"> Simple phone (calls and SMS only)</label>
+            <label class="check"><input type="checkbox" name="phones" value="none"> I don't have a smartphone yet</label>
+          </div>
         </fieldset>
-        <fieldset class="q" id="rf-maps-q"><legend>Can you find addresses with Google Maps or another map app?</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="maps" value="often"><span>Yes, I use it often</span></label><label class="chip"><input type="radio" name="maps" value="little"><span>A little</span></label><label class="chip"><input type="radio" name="maps" value="learn"><span>No, but I can learn</span></label></div>
-        </fieldset>
-        <fieldset class="q" id="rf-availability-q"><legend>How much would you like to ride?</legend>
-          <div class="chips"><label class="chip"><input type="radio" name="availability" value="full"><span>Full-time</span></label><label class="chip"><input type="radio" name="availability" value="part"><span>Part-time</span></label><label class="chip"><input type="radio" name="availability" value="weekends"><span>Weekends only</span></label></div>
-        </fieldset>
-        <fieldset class="q" id="rf-times-q"><legend>Which times suit you? <span class="opt">(tick all that apply)</span></legend>
-          <div class="chips"><label class="chip"><input type="checkbox" name="times" value="morning"><span>Morning</span></label><label class="chip"><input type="checkbox" name="times" value="afternoon"><span>Afternoon</span></label><label class="chip"><input type="checkbox" name="times" value="evening"><span>Evening</span></label></div>
-        </fieldset>
-        <label class="check"><input type="checkbox" id="rf-adult"> I am 18 years or older</label>
-        <label class="check consent"><input type="checkbox" id="rf-consent"> SmileYobu may contact me about riding. I understand this is not yet a job offer.</label>
+        <label id="rf-maps-q"><span>Can you use Google Maps (or another map app) on your phone to find your way to a place?</span>
+          <select name="maps" id="rf-maps"><option value="">Choose…</option><option value="often">Yes, I use it often</option><option value="little">Yes, a little</option><option value="learn">No, but I can learn</option></select></label>
+        <label id="rf-availability-q"><span>How much would you like to ride?</span>
+          <select name="availability" id="rf-availability"><option value="">Choose…</option><option value="full">Full-time</option><option value="part">Part-time</option><option value="weekends">Weekends only</option></select></label>
+        <label id="rf-times-q"><span>Which time of day suits you best?</span>
+          <select name="times" id="rf-times"><option value="">Choose…</option><option value="morning">Morning (07:00–12:00)</option><option value="afternoon">Afternoon (12:00–17:00)</option><option value="evening">Evening (17:00–21:00)</option><option value="morning_afternoon">Morning and afternoon</option><option value="afternoon_evening">Afternoon and evening</option><option value="any">Any time (07:00–21:00)</option></select></label>
+        <div class="confirm">
+          <label class="check"><input type="checkbox" id="rf-adult"> I am 18 years or older</label>
+          <label class="check consent"><input type="checkbox" id="rf-consent"> SmileYobu may contact me about riding. I understand this is not yet a job offer.</label>
+        </div>
         <details class="more"><summary>Add a note <span class="opt">(optional)</span></summary>
           <textarea id="rf-note" maxlength="500" rows="3" placeholder="e.g. languages you speak, areas you know well"></textarea></details>
         <button class="btn btn-orange" type="submit" id="rf-btn">Send my application</button>
@@ -416,10 +425,13 @@
   const rfArea = areaPicker('rf');
   ['rf-phone', 'rf-phone2', 'rf-wa'].forEach(id => phoneBox(document.getElementById(id)));
   const rform = document.getElementById('rider-form'), rmsg = document.getElementById('rf-msg'), rbtn = document.getElementById('rf-btn');
-  const one = n => (rform.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
+  const one = n => { const sel = rform.querySelector(`select[name="${n}"]`);
+    return sel ? (sel.value || null) : ((rform.querySelector(`input[name="${n}"]:checked`) || {}).value || null); };
+  const TIMES = { morning: ['morning'], afternoon: ['afternoon'], evening: ['evening'], morning_afternoon: ['morning', 'afternoon'],
+                  afternoon_evening: ['afternoon', 'evening'], any: ['morning', 'afternoon', 'evening'] };
   const many = n => [...rform.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value);
   const show = (id, on) => { const el = document.getElementById(id); el.hidden = !on;
-    if (!on) el.querySelectorAll('input').forEach(x => { x.type === 'tel' ? x.value = '' : x.checked = false; }); };
+    if (!on) el.querySelectorAll('input, select').forEach(x => { x.tagName === 'SELECT' || x.type === 'tel' ? x.value = '' : x.checked = false; }); };
   // "No, never" and "No smartphone yet" cannot be ticked together with another answer.
   const ALONE = { deliveries: 'no', phones: 'none' };
   rform.addEventListener('change', e => {
@@ -441,6 +453,7 @@
     rform.querySelectorAll('input[name="whatsapp"][value="phone2"], input[name="whatsapp"][value="both"]').forEach(x => {
       x.closest('label').hidden = !has2; if (!has2) x.checked = false; });
     rform.querySelectorAll('.chip').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+    rform.querySelectorAll('select').forEach(x => x.classList.toggle('empty', !x.value));
   }
   document.getElementById('rf-phone2').addEventListener('input', refresh);
   refresh();
@@ -465,13 +478,12 @@
     if (one('whatsapp') === 'other' && wa.length !== 9) return bad('Please enter your WhatsApp number – 9 digits.', 'rf-wa-other');
     if (!where.area) return bad('Please tell us where you live.', 'rf-area');
     const need = [['nationality', 'nationality'], ['licence', 'motorcycle driving licence'], ['bike', 'motorbike'],
-                  ['experience', 'riding experience'], ['maps', 'finding addresses with a map app'],
-                  ['availability', 'how much you would like to ride']];
+                  ['experience', 'riding experience'], ['maps', 'using Google Maps to find your way'],
+                  ['availability', 'how much you would like to ride'], ['times', 'which time of day suits you best']];
     for (const [n, label] of need) if (!one(n)) return bad('Please answer: ' + label + '.', 'rf-' + n + '-q');
     if (!document.getElementById('rf-bike_papers-q').hidden && !one('bike_papers')) return bad('Please answer: is the motorbike insured and road-licensed?', 'rf-bike_papers-q');
     if (!many('deliveries').length) return bad('Please answer: have you done deliveries before?', 'rf-deliveries-q');
     if (!many('phones').length) return bad('Please tick the phone you have.', 'rf-phones-q');
-    if (!many('times').length) return bad('Please tick at least one time that suits you.', 'rf-times-q');
     if (!document.getElementById('rf-adult').checked) return bad('Riders must be 18 years or older.', 'rf-adult');
     if (!document.getElementById('rf-consent').checked) return bad('Please tick the box so we may contact you.', 'rf-consent');
     rbtn.disabled = true; rbtn.textContent = 'Sending…'; rmsg.textContent = '';
@@ -484,7 +496,7 @@
           email, area: where.area, area_other: where.other, adult: true,
           nationality: one('nationality'), docs: many('docs'), licence: one('licence'), bike: one('bike'),
           bike_papers: one('bike_papers'), experience: one('experience'), deliveries: many('deliveries'),
-          phones: many('phones'), maps: one('maps'), availability: one('availability'), times: many('times'),
+          phones: many('phones'), maps: one('maps'), availability: one('availability'), times: TIMES[one('times')] || [],
           note: document.getElementById('rf-note').value.trim(), consent: true,
           trap: document.getElementById('rf-trap').value } })
       });

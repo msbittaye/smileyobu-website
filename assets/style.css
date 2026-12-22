@@ -230,3 +230,8 @@ section { padding: 44px 0; }
 .sy-form details.more textarea { width: 100%; margin-top: 8px; box-sizing: border-box; }
 .sy-form textarea { font: inherit; padding: 12px 14px; border: 1.5px solid #d9d2c3; border-radius: 10px; resize: vertical; }
 .sy-form textarea:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
+.sy-form select { font: inherit; padding: 12px 40px 12px 14px; border: 1.5px solid #d9d2c3; border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B45309' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; -webkit-appearance: none; appearance: none; color: var(--ink); width: 100%; }
+.sy-form select:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
+.sy-form select:invalid, .sy-form select.empty { color: var(--muted); }
+.sy-form .ticks { display: grid; gap: 8px; }
+.sy-form .confirm { display: grid; gap: 10px; margin-top: 6px; padding-top: 14px; border-top: 1px solid #f0e3c8; }
