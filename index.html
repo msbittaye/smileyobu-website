@@ -61,7 +61,7 @@
           <input type="text" id="nf-name" maxlength="80" autocomplete="name" placeholder="First name and surname" required></label>
         <label><span>Phone number</span>
           <span class="phone-group"><span class="cc">🇬🇲 +220</span>
-          <input type="tel" id="nf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="87x xxx xxx"></span></label>
+          <input type="tel" id="nf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
         <label><span>Email</span>
           <input type="email" id="nf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
         <p class="small hint">Fill in your phone number, your email, or both.</p>
@@ -167,21 +167,29 @@
         <h2>Pre-launch rider application</h2>
         <p class="sub">Want to ride with SmileYobu? Tell us about yourself now. We are building our first team of riders and will contact you before launch.</p>
         <ul class="apply-points">
-          <li>It takes about 3 minutes.</li>
+          <li>It takes about 2 minutes – just tap your answers.</li>
           <li>No documents needed yet – we check them when we meet you.</li>
+          <li>No WhatsApp? No problem – we call or send an SMS.</li>
           <li>Riders in Banjul, Kanifing Municipality and West Coast Region (except Foni).</li>
           <li>This is not yet a job offer: we contact riders in the areas where we start first.</li>
         </ul>
       </div>
       <form id="rider-form" class="sy-form" novalidate>
         <input type="text" name="company" id="rf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
-        <h3 class="fs">Your details</h3>
         <label><span>Your full name</span>
           <input type="text" id="rf-name" maxlength="80" autocomplete="name" placeholder="First name and surname"></label>
         <label><span>Phone number</span>
           <span class="phone-group"><span class="cc">🇬🇲 +220</span>
-          <input type="tel" id="rf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="87x xxx xxx"></span></label>
-        <label class="check"><input type="checkbox" id="rf-whatsapp" checked> This number is on WhatsApp</label>
+          <input type="tel" id="rf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
+        <label><span>Second number <span class="opt">(optional)</span></span>
+          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
+          <input type="tel" id="rf-phone2" maxlength="16" autocomplete="off" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
+        <fieldset class="q" id="rf-whatsapp-q"><legend>Which number is on WhatsApp?</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="whatsapp" value="phone1"><span>The first</span></label><label class="chip"><input type="radio" name="whatsapp" value="phone2"><span>The second</span></label><label class="chip"><input type="radio" name="whatsapp" value="both"><span>Both</span></label><label class="chip"><input type="radio" name="whatsapp" value="other"><span>Another number</span></label><label class="chip"><input type="radio" name="whatsapp" value="none"><span>None</span></label></div>
+        </fieldset>
+        <label id="rf-wa-other" hidden><span>WhatsApp number</span>
+          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
+          <input type="tel" id="rf-wa" maxlength="16" autocomplete="off" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
         <label><span>Email <span class="opt">(optional)</span></span>
           <input type="email" id="rf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
         <div class="area-field">
@@ -190,71 +198,43 @@
           <ul id="rf-area-list" class="area-list" role="listbox" hidden></ul>
           <input type="text" id="rf-area-other" maxlength="60" placeholder="Type the name of your area" hidden>
         </div>
-        <label class="check"><input type="checkbox" id="rf-adult"> I am 18 years or older</label>
-        <fieldset class="q" id="rf-nationality-q"><legend>Nationality </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="nationality" value="gambian"> Gambian</label>
-            <label class="check"><input type="radio" name="nationality" value="non_gambian"> Non-Gambian</label>
-          </div></fieldset>
-        <fieldset class="q" id="rf-docs-q"><legend>Your documents <span class="opt">(tick what you have now)</span></legend>
-          <div class="checks">
-            <label class="check"><input type="checkbox" name="docs" value="id"> National ID card or passport</label>
-            <label class="check"><input type="checkbox" name="docs" value="residence"> Residence permit (non-Gambian ID card)</label>
-            <label class="check"><input type="checkbox" name="docs" value="work_permit"> Work permit</label>
-          </div></fieldset>
-        <h3 class="fs">Motorbike and experience</h3>
-        <fieldset class="q" id="rf-licence-q"><legend>Motorcycle driving licence </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="licence" value="yes"> Yes, I have one</label>
-            <label class="check"><input type="radio" name="licence" value="applied"> I have applied for it</label>
-            <label class="check"><input type="radio" name="licence" value="no"> Not yet</label>
-          </div></fieldset>
-        <fieldset class="q" id="rf-bike-q"><legend>Motorbike </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="bike" value="own"> I have my own motorbike</label>
-            <label class="check"><input type="radio" name="bike" value="access"> I can use a family or friend's motorbike</label>
-            <label class="check"><input type="radio" name="bike" value="need"> I need a motorbike (interested in a SmileYobu motorbike)</label>
-          </div></fieldset>
-        <fieldset class="q" hidden id="rf-bike_papers-q"><legend>Is your motorbike insured and road-licensed? </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="bike_papers" value="yes"> Yes</label>
-            <label class="check"><input type="radio" name="bike_papers" value="expired"> Not up to date</label>
-            <label class="check"><input type="radio" name="bike_papers" value="no"> No</label>
-          </div></fieldset>
-        <fieldset class="q" id="rf-experience-q"><legend>How long have you been riding a motorbike? </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="experience" value="lt1"> Less than 1 year</label>
-            <label class="check"><input type="radio" name="experience" value="1to3"> 1–3 years</label>
-            <label class="check"><input type="radio" name="experience" value="gt3"> More than 3 years</label>
-          </div></fieldset>
-        <fieldset class="q" id="rf-deliveries-q"><legend>Have you done deliveries before? </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="deliveries" value="app"> Yes, with a delivery app</label>
-            <label class="check"><input type="radio" name="deliveries" value="business"> Yes, for a shop or business</label>
-            <label class="check"><input type="radio" name="deliveries" value="no"> No, this would be my first time</label>
-          </div></fieldset>
-        <fieldset class="q" id="rf-smartphone-q"><legend>Your smartphone </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="smartphone" value="android"> Android</label>
-            <label class="check"><input type="radio" name="smartphone" value="iphone"> iPhone</label>
-            <label class="check"><input type="radio" name="smartphone" value="none"> I don't have a smartphone yet</label>
-          </div></fieldset>
-        <h3 class="fs">Availability</h3>
-        <fieldset class="q" id="rf-availability-q"><legend>How much would you like to ride? </legend>
-          <div class="checks">
-            <label class="check"><input type="radio" name="availability" value="full"> Full-time</label>
-            <label class="check"><input type="radio" name="availability" value="part"> Part-time</label>
-            <label class="check"><input type="radio" name="availability" value="weekends"> Weekends only</label>
-          </div></fieldset>
+        <fieldset class="q" id="rf-nationality-q"><legend>Nationality</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="nationality" value="gambian"><span>Gambian</span></label><label class="chip"><input type="radio" name="nationality" value="non_gambian"><span>Non-Gambian</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-docs-q" hidden><legend>Documents you have now</legend>
+          <div class="chips"><label class="chip"><input type="checkbox" name="docs" value="id"><span>National ID or passport</span></label><label class="chip"><input type="checkbox" name="docs" value="residence"><span>Residence permit</span></label><label class="chip"><input type="checkbox" name="docs" value="work_permit"><span>Work permit</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-licence-q"><legend>Motorcycle driving licence</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="licence" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="licence" value="applied"><span>Applied for it</span></label><label class="chip"><input type="radio" name="licence" value="no"><span>Not yet</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-bike-q"><legend>Motorbike</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="bike" value="own"><span>My own</span></label><label class="chip"><input type="radio" name="bike" value="access"><span>Family or friend's</span></label><label class="chip"><input type="radio" name="bike" value="need"><span>I need one</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-bike_papers-q" hidden><legend>Is it insured and road-licensed?</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="bike_papers" value="yes"><span>Yes</span></label><label class="chip"><input type="radio" name="bike_papers" value="expired"><span>Not up to date</span></label><label class="chip"><input type="radio" name="bike_papers" value="no"><span>No</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-experience-q"><legend>Riding experience</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="experience" value="lt1"><span>Under 1 year</span></label><label class="chip"><input type="radio" name="experience" value="1to3"><span>1–3 years</span></label><label class="chip"><input type="radio" name="experience" value="gt3"><span>Over 3 years</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-deliveries-q"><legend>Have you done deliveries before? <span class="opt">(tick all that apply)</span></legend>
+          <div class="chips"><label class="chip"><input type="checkbox" name="deliveries" value="app"><span>With a delivery app</span></label><label class="chip"><input type="checkbox" name="deliveries" value="company"><span>For a company or employer</span></label><label class="chip"><input type="checkbox" name="deliveries" value="own"><span>For my own business</span></label><label class="chip"><input type="checkbox" name="deliveries" value="no"><span>No, never</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-phones-q"><legend>Phone <span class="opt">(tick all you have)</span></legend>
+          <div class="chips"><label class="chip"><input type="checkbox" name="phones" value="android"><span>Android</span></label><label class="chip"><input type="checkbox" name="phones" value="iphone"><span>iPhone</span></label><label class="chip"><input type="checkbox" name="phones" value="simple"><span>Simple phone (calls and SMS)</span></label><label class="chip"><input type="checkbox" name="phones" value="none"><span>No smartphone yet</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-maps-q"><legend>Can you find addresses with Google Maps or another map app?</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="maps" value="often"><span>Yes, I use it often</span></label><label class="chip"><input type="radio" name="maps" value="little"><span>A little</span></label><label class="chip"><input type="radio" name="maps" value="learn"><span>No, but I can learn</span></label></div>
+        </fieldset>
+        <fieldset class="q" id="rf-availability-q"><legend>How much would you like to ride?</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="availability" value="full"><span>Full-time</span></label><label class="chip"><input type="radio" name="availability" value="part"><span>Part-time</span></label><label class="chip"><input type="radio" name="availability" value="weekends"><span>Weekends only</span></label></div>
+        </fieldset>
         <fieldset class="q" id="rf-times-q"><legend>Which times suit you? <span class="opt">(tick all that apply)</span></legend>
-          <div class="checks">
-            <label class="check"><input type="checkbox" name="times" value="morning"> Morning (07:00–12:00)</label>
-            <label class="check"><input type="checkbox" name="times" value="afternoon"> Afternoon (12:00–17:00)</label>
-            <label class="check"><input type="checkbox" name="times" value="evening"> Evening (17:00–21:00)</label>
-          </div></fieldset>
-        <label><span>Anything else you want us to know? <span class="opt">(optional)</span></span>
-          <textarea id="rf-note" maxlength="500" rows="3" placeholder="e.g. languages you speak, areas you know well"></textarea></label>
+          <div class="chips"><label class="chip"><input type="checkbox" name="times" value="morning"><span>Morning</span></label><label class="chip"><input type="checkbox" name="times" value="afternoon"><span>Afternoon</span></label><label class="chip"><input type="checkbox" name="times" value="evening"><span>Evening</span></label></div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="rf-adult"> I am 18 years or older</label>
         <label class="check consent"><input type="checkbox" id="rf-consent"> SmileYobu may contact me about riding. I understand this is not yet a job offer.</label>
+        <details class="more"><summary>Add a note <span class="opt">(optional)</span></summary>
+          <textarea id="rf-note" maxlength="500" rows="3" placeholder="e.g. languages you speak, areas you know well"></textarea></details>
         <button class="btn btn-orange" type="submit" id="rf-btn">Send my application</button>
         <p class="small">We only use this to build our rider team. See our <a href="privacy.html">privacy policy</a>.</p>
         <p class="msg" id="rf-msg" role="status"></p>
@@ -402,7 +382,7 @@
     const name = document.getElementById('nf-name').value.trim();
     let phone = document.getElementById('nf-phone').value.replace(/\D/g, '');
     if (phone.startsWith('220') && phone.length === 12) phone = phone.slice(3);
-    if (phone && phone.length !== 9) { msg.textContent = 'The phone number has 9 digits, e.g. 87x xxx xxx.'; msg.className = 'msg bad'; return; }
+    if (phone && phone.length !== 9) { msg.textContent = 'The phone number has 9 digits, e.g. 8xx xxx xxx.'; msg.className = 'msg bad'; return; }
     const email = document.getElementById('nf-email').value.trim();
     if (!name) { msg.textContent = 'Please enter your full name.'; msg.className = 'msg bad'; return; }
     if (name.split(/\s+/).length < 2) { msg.textContent = 'Please enter your full name (first name and surname).'; msg.className = 'msg bad'; return; }
@@ -434,22 +414,36 @@
   });
   // Pre-launch rider application → Supabase (the website can only add an application, never read the list).
   const rfArea = areaPicker('rf');
-  phoneBox(document.getElementById('rf-phone'));
+  ['rf-phone', 'rf-phone2', 'rf-wa'].forEach(id => phoneBox(document.getElementById(id)));
   const rform = document.getElementById('rider-form'), rmsg = document.getElementById('rf-msg'), rbtn = document.getElementById('rf-btn');
   const one = n => (rform.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
   const many = n => [...rform.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value);
-  // Show only the documents that fit the nationality, and the papers question only for own/borrowed bikes.
+  const show = (id, on) => { const el = document.getElementById(id); el.hidden = !on;
+    if (!on) el.querySelectorAll('input').forEach(x => { x.type === 'tel' ? x.value = '' : x.checked = false; }); };
+  // "No, never" and "No smartphone yet" cannot be ticked together with another answer.
+  const ALONE = { deliveries: 'no', phones: 'none' };
+  rform.addEventListener('change', e => {
+    const t = e.target, solo = ALONE[t.name];
+    if (solo && t.checked) rform.querySelectorAll(`input[name="${t.name}"]`).forEach(x => {
+      if (x !== t && (t.value === solo || x.value === solo)) x.checked = false; });
+    refresh();
+  });
   function refresh() {
     const nat = one('nationality');
+    show('rf-docs-q', !!nat);
     rform.querySelectorAll('input[name="docs"]').forEach(x => {
-      const show = !nat || (nat === 'gambian' ? x.value === 'id' : x.value !== 'id');
-      x.closest('label').hidden = !show; if (!show) x.checked = false;
+      const fits = nat === 'gambian' ? x.value === 'id' : x.value !== 'id';
+      x.closest('label').hidden = !fits; if (!fits) x.checked = false;
     });
-    const b = one('bike'); const papers = document.getElementById('rf-bike_papers-q');
-    papers.hidden = !(b === 'own' || b === 'access');
-    if (papers.hidden) papers.querySelectorAll('input').forEach(x => x.checked = false);
+    show('rf-bike_papers-q', ['own', 'access'].includes(one('bike')));
+    show('rf-wa-other', one('whatsapp') === 'other');
+    const has2 = phoneDigits(document.getElementById('rf-phone2').value).length > 0;
+    rform.querySelectorAll('input[name="whatsapp"][value="phone2"], input[name="whatsapp"][value="both"]').forEach(x => {
+      x.closest('label').hidden = !has2; if (!has2) x.checked = false; });
+    rform.querySelectorAll('.chip').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
   }
-  rform.addEventListener('change', refresh); refresh();
+  document.getElementById('rf-phone2').addEventListener('input', refresh);
+  refresh();
   function bad(text, focusId) {
     rmsg.textContent = text; rmsg.className = 'msg bad';
     const el = focusId && document.getElementById(focusId);
@@ -459,30 +453,38 @@
     e.preventDefault();
     const name = document.getElementById('rf-name').value.trim();
     const phone = phoneDigits(document.getElementById('rf-phone').value);
+    const phone2 = phoneDigits(document.getElementById('rf-phone2').value);
+    const wa = phoneDigits(document.getElementById('rf-wa').value);
     const email = document.getElementById('rf-email').value.trim();
     const where = rfArea.value();
     if (name.split(/\s+/).length < 2) return bad('Please enter your full name (first name and surname).', 'rf-name');
-    if (phone.length !== 9) return bad('Please enter your phone number – 9 digits, e.g. 87x xxx xxx.', 'rf-phone');
+    if (phone.length !== 9) return bad('Please enter your phone number – 9 digits, e.g. 8xx xxx xxx.', 'rf-phone');
+    if (phone2 && phone2.length !== 9) return bad('The second number has 9 digits, e.g. 8xx xxx xxx – or leave it empty.', 'rf-phone2');
+    if (phone2 && phone2 === phone) return bad('The second number is the same as the first – please leave it empty.', 'rf-phone2');
+    if (!one('whatsapp')) return bad('Please answer: which number is on WhatsApp?', 'rf-whatsapp-q');
+    if (one('whatsapp') === 'other' && wa.length !== 9) return bad('Please enter your WhatsApp number – 9 digits.', 'rf-wa-other');
     if (!where.area) return bad('Please tell us where you live.', 'rf-area');
-    if (!document.getElementById('rf-adult').checked) return bad('Riders must be 18 years or older.', 'rf-adult');
-    const need = [['nationality', 'your nationality'], ['licence', 'your driving licence'], ['bike', 'the motorbike question'],
-                  ['experience', 'your riding experience'], ['deliveries', 'your delivery experience'],
-                  ['smartphone', 'your smartphone'], ['availability', 'how much you would like to ride']];
+    const need = [['nationality', 'nationality'], ['licence', 'motorcycle driving licence'], ['bike', 'motorbike'],
+                  ['experience', 'riding experience'], ['maps', 'finding addresses with a map app'],
+                  ['availability', 'how much you would like to ride']];
     for (const [n, label] of need) if (!one(n)) return bad('Please answer: ' + label + '.', 'rf-' + n + '-q');
     if (!document.getElementById('rf-bike_papers-q').hidden && !one('bike_papers')) return bad('Please answer: is the motorbike insured and road-licensed?', 'rf-bike_papers-q');
+    if (!many('deliveries').length) return bad('Please answer: have you done deliveries before?', 'rf-deliveries-q');
+    if (!many('phones').length) return bad('Please tick the phone you have.', 'rf-phones-q');
     if (!many('times').length) return bad('Please tick at least one time that suits you.', 'rf-times-q');
-    if (!document.getElementById('rf-consent').checked) return bad('Please tick the last box so we may contact you.', 'rf-consent');
+    if (!document.getElementById('rf-adult').checked) return bad('Riders must be 18 years or older.', 'rf-adult');
+    if (!document.getElementById('rf-consent').checked) return bad('Please tick the box so we may contact you.', 'rf-consent');
     rbtn.disabled = true; rbtn.textContent = 'Sending…'; rmsg.textContent = '';
     try {
       const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/public_rider_interest', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
         body: JSON.stringify({ p: {
-          name, phone, email, whatsapp: document.getElementById('rf-whatsapp').checked,
-          area: where.area, area_other: where.other, adult: true,
+          name, phone, phone2, whatsapp: one('whatsapp'), whatsapp_number: one('whatsapp') === 'other' ? wa : '',
+          email, area: where.area, area_other: where.other, adult: true,
           nationality: one('nationality'), docs: many('docs'), licence: one('licence'), bike: one('bike'),
-          bike_papers: one('bike_papers'), experience: one('experience'), deliveries: one('deliveries'),
-          smartphone: one('smartphone'), availability: one('availability'), times: many('times'),
+          bike_papers: one('bike_papers'), experience: one('experience'), deliveries: many('deliveries'),
+          phones: many('phones'), maps: one('maps'), availability: one('availability'), times: many('times'),
           note: document.getElementById('rf-note').value.trim(), consent: true,
           trap: document.getElementById('rf-trap').value } })
       });

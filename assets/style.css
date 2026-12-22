@@ -214,13 +214,19 @@ section { padding: 44px 0; }
 .apply { background: var(--cream); }
 .apply-points { padding-left: 20px; color: var(--muted); }
 .apply-points li { margin: 6px 0; }
-.sy-form h3.fs { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid #f0e3c8; color: var(--orange-dark); font-size: 17px; }
-.sy-form h3.fs:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-.sy-form fieldset.q { border: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.sy-form fieldset.q[hidden], .sy-form label[hidden] { display: none; }
-.sy-form legend { font-weight: 700; color: var(--navy); font-size: 15px; padding: 0; margin-bottom: 4px; }
-.sy-form label.check input[type=radio] { width: 20px; height: 20px; accent-color: var(--orange-dark); flex: none; }
-.sy-form label.check input[type=checkbox] { flex: none; }
+.sy-form fieldset.q { border: none; margin: 0; padding: 0; min-width: 0; }
+.sy-form fieldset.q[hidden], .sy-form label[hidden], .sy-form .chip[hidden] { display: none; }
+.sy-form legend { font-weight: 700; color: var(--navy); font-size: 15px; padding: 0; margin-bottom: 6px; }
+.sy-form .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sy-form label.chip { display: inline-flex; position: relative; cursor: pointer; font-weight: 500; gap: 0; }
+.sy-form .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sy-form .chip span { padding: 9px 14px; border: 1.5px solid #d9d2c3; border-radius: 999px; background: #fff; color: var(--ink); font-size: 15px; line-height: 1.2; transition: background .15s, border-color .15s; }
+.sy-form .chip:hover span { border-color: var(--orange); }
+.sy-form .chip input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
+.sy-form .chip.on span { background: var(--orange); border-color: var(--orange); color: var(--navy); font-weight: 700; }
 .sy-form label.consent { align-items: flex-start; }
+.sy-form label.check input[type=checkbox] { flex: none; }
+.sy-form details.more summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15px; }
+.sy-form details.more textarea { width: 100%; margin-top: 8px; box-sizing: border-box; }
 .sy-form textarea { font: inherit; padding: 12px 14px; border: 1.5px solid #d9d2c3; border-radius: 10px; resize: vertical; }
 .sy-form textarea:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
