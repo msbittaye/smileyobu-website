@@ -148,7 +148,7 @@
           <li>Gambians: a national ID card or passport</li>
           <li>Non-Gambians: a valid residence permit (non-Gambian ID card) and a work permit</li>
           <li>A smartphone with mobile data</li>
-          <li>Your own motorbike with insurance and road licence – or ask about riding a SmileYobu motorbike</li>
+          <li>Your own motorbike (or a family member’s or friend’s) in good condition, with insurance and road licence – or ask about riding a SmileYobu motorbike</li>
           <li>A mobile money wallet or bank account for your earnings</li>
         </ul>
       </div>
@@ -163,6 +163,22 @@
         <p style="margin-top:14px">Questions? Write to <a href="mailto:support@smileyobu.com?subject=Becoming%20a%20rider" style="color:#F59E0B">support@smileyobu.com</a>.</p>
       </div>
     </div>
+    <h3 class="earn-title">What you earn</h3>
+    <div class="grid c2 earn">
+      <div class="card">
+        <div class="earn-pct">85%</div>
+        <h3>On your own motorbike</h3>
+        <p>You keep 85% of every delivery fee. You pay your own fuel and repairs.</p>
+        <p class="earn-eg">Example: a D200 delivery – you earn <strong>D170</strong>.</p>
+      </div>
+      <div class="card">
+        <div class="earn-pct">30%</div>
+        <h3>On a SmileYobu motorbike</h3>
+        <p>You get 30% of every delivery fee. SmileYobu provides the motorbike, fuel and maintenance.</p>
+        <p class="earn-eg">Example: a D200 delivery – you earn <strong>D60</strong>.</p>
+      </div>
+    </div>
+    <p class="earn-note">The app shows what you earn before you accept each delivery. Places on SmileYobu motorbikes are limited.</p>
   </div>
 </section>
 
@@ -174,7 +190,7 @@
         <p class="sub">Want to ride with SmileYobu? Tell us about yourself now. We are building our first team of riders and will contact you before launch.</p>
         <ul class="apply-points">
           <li>It takes about 2 minutes.</li>
-          <li>No documents needed yet – we check them when we meet you.</li>
+          <li>No documents needed yet – when we meet you, we check your documents and, if you have one, your motorbike.</li>
           <li>No WhatsApp? No problem – we call or send an SMS.</li>
           <li>Riders in Banjul, Kanifing Municipality and West Coast Region (except Foni).</li>
           <li>This is not yet a job offer: we contact riders in the areas where we start first.</li>
@@ -226,6 +242,8 @@
           <select name="bike" id="rf-bike"><option value="">Choose…</option><option value="own">Yes, my own motorbike</option><option value="access">I can use a family member's or friend's motorbike</option><option value="need">No, I need a motorbike</option></select></label>
         <label id="rf-bike_papers-q" hidden><span>Is the motorbike insured and road-licensed?</span>
           <select name="bike_papers" id="rf-bike_papers"><option value="">Choose…</option><option value="yes">Yes</option><option value="expired">Yes, but not up to date</option><option value="no">No</option></select></label>
+        <label id="rf-bike_condition-q" hidden><span>What condition is the motorbike in?</span>
+          <select name="bike_condition" id="rf-bike_condition"><option value="">Choose…</option><option value="good">Good – ready to ride</option><option value="small_repairs">Needs small repairs</option><option value="big_repairs">Needs big repairs</option></select></label>
         <label id="rf-experience-q"><span>How long have you been riding a motorbike?</span>
           <select name="experience" id="rf-experience"><option value="">Choose…</option><option value="lt1">Less than 1 year</option><option value="1to3">1 to 3 years</option><option value="gt3">More than 3 years</option></select></label>
         <fieldset class="q" id="rf-deliveries-q"><legend>Have you done deliveries before? <span class="opt">(tick all that apply)</span></legend>
@@ -293,7 +311,7 @@
         <details><summary>How do I become a rider?</summary><p>Fill in the <a href="#apply">pre-launch rider application</a> now – we contact riders before launch. When the app is out, you also apply in the app (Profile → Apply to ride) with your documents and photo.</p></details>
         <details><summary>I am not Gambian. Can I ride?</summary><p>Yes, if you live and may work in The Gambia legally: you need a valid residence permit (non-Gambian ID card) and a work permit, plus a motorcycle driving licence.</p></details>
         <details><summary>I don't have a motorbike. Can I still ride?</summary><p>Ask us about riding a SmileYobu motorbike. Places are limited.</p></details>
-        <details><summary>How much can I earn?</summary><p>You earn a share of every delivery fee. The app shows your earnings for each offer before you accept it, and your totals in Earnings.</p></details>
+        <details><summary>How much can I earn?</summary><p>On your own motorbike you keep 85% of every delivery fee and pay your own fuel and repairs. On a SmileYobu motorbike you get 30%, and SmileYobu provides the motorbike, fuel and maintenance. The app shows what you earn before you accept each offer, and your totals in Earnings.</p></details>
         <details><summary>Can I choose my working hours?</summary><p>Yes. Go online when you want to receive offers and offline when you stop.</p></details>
         <details><summary>Do I have to accept every offer?</summary><p>No, you can decline. Your acceptance rate is shown in the app, and a good rate helps you get more offers.</p></details>
         <details><summary>How do I get paid?</summary><p>To your mobile money wallet or bank account. Cash you collect from customers is handed in to SmileYobu and settled with your earnings.</p></details>
@@ -463,6 +481,7 @@
       x.closest('label').hidden = !fits; if (!fits) x.checked = false;
     });
     show('rf-bike_papers-q', ['own', 'access'].includes(one('bike')));
+    show('rf-bike_condition-q', ['own', 'access'].includes(one('bike')));
     show('rf-wa-other', one('whatsapp') === 'other');
     const has2 = phoneDigits(document.getElementById('rf-phone2').value).length > 0;
     rform.querySelectorAll('input[name="whatsapp"][value="phone2"], input[name="whatsapp"][value="both"]').forEach(x => {
@@ -501,6 +520,7 @@
                   ['availability', 'how much you would like to ride'], ['times', 'which time of day suits you best']];
     for (const [n, label] of need) if (!one(n)) return bad('Please answer: ' + label + '.', 'rf-' + n + '-q');
     if (!document.getElementById('rf-bike_papers-q').hidden && !one('bike_papers')) return bad('Please answer: is the motorbike insured and road-licensed?', 'rf-bike_papers-q');
+    if (!document.getElementById('rf-bike_condition-q').hidden && !one('bike_condition')) return bad('Please answer: what condition is the motorbike in?', 'rf-bike_condition-q');
     if (!many('deliveries').length) return bad('Please answer: have you done deliveries before?', 'rf-deliveries-q');
     if (!many('phones').length) return bad('Please tick the phone you have.', 'rf-phones-q');
     if (!document.getElementById('rf-adult').checked) return bad('Riders must be 18 years or older.', 'rf-adult');
@@ -515,7 +535,7 @@
           email, area: where.area, area_other: where.other, adult: true,
           sex: document.getElementById('rf-sex').value, age_group: document.getElementById('rf-age').value,
           nationality: one('nationality'), docs: many('docs'), licence: one('licence'), bike: one('bike'),
-          bike_papers: one('bike_papers'), experience: one('experience'), deliveries: many('deliveries'),
+          bike_papers: one('bike_papers'), bike_condition: one('bike_condition'), experience: one('experience'), deliveries: many('deliveries'),
           phones: many('phones'), maps: one('maps'), availability: one('availability'), times: TIMES[one('times')] || [],
           note: document.getElementById('rf-note').value.trim(), consent: true,
           trap: document.getElementById('rf-trap').value } })

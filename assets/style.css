@@ -240,3 +240,9 @@ section { padding: 44px 0; }
 
 .sy-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sy-form .pair select { width: 100%; }
+
+/* Rider earnings */
+.earn-title { margin: 28px 0 10px; font-size: 22px; }
+.earn .earn-pct { font-size: 40px; font-weight: 800; color: var(--orange); line-height: 1; margin-bottom: 6px; }
+.earn .earn-eg { margin-top: 8px; font-weight: 600; }
+.earn-note { margin-top: 10px; opacity: .85; font-size: 15px; }
