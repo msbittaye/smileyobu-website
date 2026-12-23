@@ -71,6 +71,12 @@
           <ul id="nf-area-list" class="area-list" role="listbox" hidden></ul>
           <input type="text" id="nf-area-other" maxlength="60" placeholder="Type the name of your area" hidden>
         </div>
+        <div class="pair">
+          <label><span>Sex <span class="opt">(optional)</span></span>
+            <select id="nf-sex"><option value="">Choose…</option><option value="male">Male</option><option value="female">Female</option><option value="no_say">Prefer not to say</option></select></label>
+          <label><span>Age group <span class="opt">(optional)</span></span>
+            <select id="nf-age"><option value="">Choose…</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-44">35–44</option><option value="45-54">45–54</option><option value="55+">55 or older</option></select></label>
+        </div>
         <p class="small hint" style="margin-top:4px"><b>What would you like?</b> Tick at least one.</p>
         <div class="checks">
           <label class="check"><input type="checkbox" id="nf-send"> I want to send parcels</label>
@@ -197,6 +203,12 @@
           <input type="text" id="rf-area" maxlength="60" autocomplete="off" placeholder="Start typing, e.g. Tallinding" role="combobox" aria-expanded="false" aria-controls="rf-area-list">
           <ul id="rf-area-list" class="area-list" role="listbox" hidden></ul>
           <input type="text" id="rf-area-other" maxlength="60" placeholder="Type the name of your area" hidden>
+        </div>
+        <div class="pair">
+          <label><span>Sex <span class="opt">(optional)</span></span>
+            <select id="rf-sex"><option value="">Choose…</option><option value="male">Male</option><option value="female">Female</option><option value="no_say">Prefer not to say</option></select></label>
+          <label><span>Age group <span class="opt">(optional)</span></span>
+            <select id="rf-age"><option value="">Choose…</option><option value="18-24">18–24</option><option value="25-34">25–34</option><option value="35-44">35–44</option><option value="45-54">45–54</option><option value="55+">55 or older</option></select></label>
         </div>
         <fieldset class="q" id="rf-nationality-q"><legend>Nationality</legend>
           <div class="chips"><label class="chip"><input type="radio" name="nationality" value="gambian"><span>Gambian</span></label><label class="chip"><input type="radio" name="nationality" value="non_gambian"><span>Non-Gambian</span></label></div>
@@ -383,6 +395,8 @@
   const NO_SAVE = 'Sorry, we could not save your details just now. Please try again in a few minutes, or write to support@smileyobu.com.';
   const NO_NET = 'No internet connection. Please check your connection and try again.';
   const nfArea = areaPicker('nf');
+  // Grey "Choose…" until a sex / age group is picked.
+  document.querySelectorAll('#notify-form select').forEach(x => { const f = () => x.classList.toggle('empty', !x.value); x.addEventListener('change', f); f(); });
   phoneBox(document.getElementById('nf-phone'));
 
   const form = document.getElementById('notify-form'), msg = document.getElementById('nf-msg'), btn = document.getElementById('nf-btn');
@@ -408,6 +422,7 @@
         body: JSON.stringify({
           p_name: name, p_phone: phone, p_email: email,
           p_send: send, p_ride: ride, p_area: where.area || null, p_area_other: where.other,
+          p_sex: document.getElementById('nf-sex').value || null, p_age: document.getElementById('nf-age').value || null,
           p_trap: document.getElementById('nf-trap').value })
       });
       const a = await r.json().catch(() => ({}));
@@ -494,6 +509,7 @@
         body: JSON.stringify({ p: {
           name, phone, phone2, whatsapp: one('whatsapp'), whatsapp_number: one('whatsapp') === 'other' ? wa : '',
           email, area: where.area, area_other: where.other, adult: true,
+          sex: document.getElementById('rf-sex').value, age_group: document.getElementById('rf-age').value,
           nationality: one('nationality'), docs: many('docs'), licence: one('licence'), bike: one('bike'),
           bike_papers: one('bike_papers'), experience: one('experience'), deliveries: many('deliveries'),
           phones: many('phones'), maps: one('maps'), availability: one('availability'), times: TIMES[one('times')] || [],
