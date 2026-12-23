@@ -471,6 +471,10 @@
     rform.querySelectorAll('select').forEach(x => x.classList.toggle('empty', !x.value));
   }
   document.getElementById('rf-phone2').addEventListener('input', refresh);
+  // Every rider age group is 18 or older, so choosing one ticks "I am 18 years or older".
+  document.getElementById('rf-age').addEventListener('change', e => {
+    if (e.target.value) document.getElementById('rf-adult').checked = true;
+  });
   refresh();
   function bad(text, focusId) {
     rmsg.textContent = text; rmsg.className = 'msg bad';
