@@ -53,7 +53,7 @@
     <div class="notify-box">
       <div>
         <h2>Be the first to know</h2>
-        <p class="sub">The SmileYobu app is coming soon to Google Play (Android), with the App Store (iPhone) to follow. Leave your phone number or email and we will tell you the day it launches.</p>
+        <p class="sub">The SmileYobu app is coming to Google Play (Android) – we plan to launch in February 2027 – with the App Store (iPhone) to follow. Leave your phone number or email and we will tell you the day it launches.</p>
       </div>
       <form id="notify-form" class="sy-form" novalidate>
         <input type="text" name="company" id="nf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
@@ -289,7 +289,7 @@
     <div class="faq-grid">
       <div>
         <h3>Sending a parcel</h3>
-        <details><summary>When can I start using SmileYobu?</summary><p>The app is coming soon to Google Play (Android), with the App Store (iPhone) to follow. <a href="#notify">Leave your number or email</a> and we will tell you the day it launches.</p></details>
+        <details><summary>When can I start using SmileYobu?</summary><p>We plan to launch on Google Play (Android) in February 2027, with the App Store (iPhone) to follow. <a href="#notify">Leave your number or email</a> and we will tell you the day it launches.</p></details>
         <details><summary>Where do you deliver?</summary><p>Banjul, Kanifing Municipality and West Coast Region (except Foni). If the pickup or drop-off is outside this area, the app tells you before you book.</p></details>
         <details><summary>How much does a delivery cost?</summary><p>The price depends on the road distance. You see the exact price in the app before you book – there are no hidden charges.</p></details>
         <details><summary>How do I pay?</summary><p>Cash, mobile money (Wave, Yonna, APS, Afrimoney and more) or Bank Card (Visa and Mastercard). Mobile money and bank cards are paid online straight away when you book. Cash is paid to the rider – you choose at the pickup or at the drop-off. You can change how you pay until the delivery is paid.</p></details>
@@ -410,6 +410,20 @@
     });
   }
   const phoneDigits = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('220') && d.length === 12) d = d.slice(3); return d; };
+  // After a successful form: hide the form and show a thank-you card instead.
+  function thanks(formEl, title, text, againLabel) {
+    const box = document.createElement('div');
+    box.className = 'thanks';
+    box.setAttribute('role', 'status');
+    const h = document.createElement('h3'); h.textContent = title;
+    const p = document.createElement('p'); p.textContent = text;
+    const again = document.createElement('button'); again.type = 'button'; again.className = 'link-btn'; again.textContent = againLabel;
+    again.addEventListener('click', () => { box.remove(); formEl.hidden = false; });
+    box.append(h, p, again);
+    formEl.hidden = true;
+    formEl.after(box);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   const NO_SAVE = 'Sorry, we could not save your details just now. Please try again in a few minutes, or write to support@smileyobu.com.';
   const NO_NET = 'No internet connection. Please check your connection and try again.';
   const nfArea = areaPicker('nf');
@@ -444,7 +458,13 @@
           p_trap: document.getElementById('nf-trap').value })
       });
       const a = await r.json().catch(() => ({}));
-      if (r.ok && a.ok) { form.reset(); nfArea.reset(); msg.className = 'msg good'; }
+      if (r.ok && a.ok) {
+        form.reset(); nfArea.reset(); msg.textContent = ''; msg.className = 'msg';
+        thanks(form, 'Thank you, ' + name.split(/\s+/)[0] + '!',
+          'You are on the list. We plan to launch in February 2027, and we will let you know the day the app is ready to download.',
+          'Sign up someone else');
+        return;
+      }
       else { msg.className = 'msg bad'; }
       // Show only our own friendly messages; technical errors stay in the browser console.
       if (!r.ok) console.warn('Sign-up error', r.status, a);
@@ -542,7 +562,14 @@
       });
       const a = await r.json().catch(() => ({}));
       if (!r.ok) console.warn('Rider application error', r.status, a);
-      if (r.ok && a.ok) { rform.reset(); rfArea.reset(); refresh(); rmsg.className = 'msg good'; }
+      if (r.ok && a.ok) {
+        rform.reset(); rfArea.reset(); refresh(); rmsg.textContent = ''; rmsg.className = 'msg';
+        thanks(rform, 'Thank you, ' + name.split(/\s+/)[0] + '!',
+          'We have your rider application. We will call you or send a message before launch (planned for February 2027) to meet you and check your documents' +
+          ' and motorbike. You don\'t need to do anything else for now.',
+          'Send another application');
+        return;
+      }
       else rmsg.className = 'msg bad';
       rmsg.textContent = r.ok && a.message ? a.message : NO_SAVE;
     } catch (_) { rmsg.className = 'msg bad'; rmsg.textContent = NO_NET; }

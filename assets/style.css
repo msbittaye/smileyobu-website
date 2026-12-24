@@ -246,3 +246,11 @@ section { padding: 44px 0; }
 .earn .earn-pct { font-size: 40px; font-weight: 800; color: var(--orange); line-height: 1; margin-bottom: 6px; }
 .earn .earn-eg { margin-top: 8px; font-weight: 600; }
 .earn-note { margin-top: 10px; opacity: .85; font-size: 15px; }
+
+/* Thank-you card after a form is sent */
+.thanks { background: #fff; border-radius: 18px; padding: 28px 24px; box-shadow: 0 6px 24px rgba(20,30,60,.10); text-align: center; }
+.thanks h3 { margin: 0 0 8px; font-size: 26px; color: #187344; }
+.thanks h3::before { content: "✓ "; }
+.thanks p { margin: 0 0 14px; font-size: 17px; color: var(--ink); }
+.link-btn { background: none; border: none; color: var(--orange-dark); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.sy-form[hidden] { display: none !important; }
