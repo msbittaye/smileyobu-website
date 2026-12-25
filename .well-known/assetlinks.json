@@ -5,6 +5,9 @@
       "namespace": "android_app",
       "package_name": "gm.smileyobu.app",
       "sha256_cert_fingerprints": [
+        "C2:7A:85:D3:8A:E6:C1:A5:79:10:BC:65:8A:B7:30:C1:35:C4:FA:AA:23:DB:D1:21:05:16:4D:9A:0A:59:23:D3",
+        "C7:C3:5B:62:5A:FD:CD:BD:CD:76:BE:57:EA:5A:CB:AB:A8:2A:1F:A4:1F:86:D4:8A:ED:FC:A1:7A:5D:F8:89:80",
+        "CB:EB:81:2F:14:C8:D0:8C:1B:62:9B:6A:F2:0A:25:8E:51:7C:96:4F:57:CB:87:0D:56:19:E2:0D:F6:B2:3A:CC",
         "B0:C0:B6:D9:51:2D:6B:BF:42:EB:E1:7E:EA:1D:32:1D:20:69:D3:B8:6A:F3:EE:6C:B5:E3:65:B3:EC:32:92:7F"
       ]
     }
