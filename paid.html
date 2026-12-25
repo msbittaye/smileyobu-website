@@ -7,6 +7,7 @@
 <title>Payment · SmileYobu</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
+<script src="/assets/lang.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -25,7 +26,7 @@
     document.getElementById('tick').textContent = '✕';
     document.getElementById('tick').style.background = '#FFE8D6';
     document.getElementById('tick').style.color = '#7A2E0E';
-    document.getElementById('title').textContent = 'Payment not completed';
+    document.getElementById('title').textContent = 'Payment not completed';   // lang.js translates it
     document.getElementById('text').textContent = 'Nothing was charged. Go back to the SmileYobu app to try again or choose another way to pay.';
   }
   // Closes the in-app payment tab; otherwise go back to where the payment started.
