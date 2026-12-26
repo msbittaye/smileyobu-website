@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7MSY2YWYP2.gm.smileyobu.app"],
+        "components": [
+          { "/": "/track.html", "comment": "Tracking links open in the SmileYobu app" }
+        ]
+      }
+    ]
+  }
+}
