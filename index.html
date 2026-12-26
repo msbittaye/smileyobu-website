@@ -66,9 +66,9 @@
         <input type="text" name="company" id="nf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
         <label><span>Your full name</span>
           <input type="text" id="nf-name" maxlength="80" autocomplete="name" placeholder="First name and surname" required></label>
-        <label><span>Phone number</span>
-          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
-          <input type="tel" id="nf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
+        <div class="phone-field"><label for="nf-phone"><span>Phone number</span></label>
+          <div class="phone-group"><button type="button" class="cc"><span class="flag">🇬🇲</span><b>+220</b></button>
+          <input type="tel" id="nf-phone" maxlength="24" autocomplete="tel"></div></div>
         <label><span>Email</span>
           <input type="email" id="nf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
         <p class="small hint">Fill in your phone number, your email, or both.</p>
@@ -231,18 +231,18 @@
         <input type="text" name="company" id="rf-trap" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap">
         <label><span>Your full name</span>
           <input type="text" id="rf-name" maxlength="80" autocomplete="name" placeholder="First name and surname"></label>
-        <label><span>Phone number</span>
-          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
-          <input type="tel" id="rf-phone" maxlength="16" autocomplete="tel-national" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
-        <label><span>Second number <span class="opt">(optional)</span></span>
-          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
-          <input type="tel" id="rf-phone2" maxlength="16" autocomplete="off" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
+        <div class="phone-field"><label for="rf-phone"><span>Phone number</span></label>
+          <div class="phone-group"><button type="button" class="cc"><span class="flag">🇬🇲</span><b>+220</b></button>
+          <input type="tel" id="rf-phone" maxlength="24" autocomplete="tel"></div></div>
+        <div class="phone-field"><label for="rf-phone2"><span>Second number <span class="opt">(optional)</span></span></label>
+          <div class="phone-group"><button type="button" class="cc"><span class="flag">🇬🇲</span><b>+220</b></button>
+          <input type="tel" id="rf-phone2" maxlength="24" autocomplete="off"></div></div>
         <fieldset class="q" id="rf-whatsapp-q"><legend>Which number is on WhatsApp?</legend>
           <div class="chips"><label class="chip"><input type="radio" name="whatsapp" value="phone1"><span>The first</span></label><label class="chip"><input type="radio" name="whatsapp" value="phone2"><span>The second</span></label><label class="chip"><input type="radio" name="whatsapp" value="both"><span>Both</span></label><label class="chip"><input type="radio" name="whatsapp" value="other"><span>Another number</span></label><label class="chip"><input type="radio" name="whatsapp" value="none"><span>None</span></label></div>
         </fieldset>
-        <label id="rf-wa-other" hidden><span>WhatsApp number</span>
-          <span class="phone-group"><span class="cc">🇬🇲 +220</span>
-          <input type="tel" id="rf-wa" maxlength="16" autocomplete="off" inputmode="numeric" placeholder="8xx xxx xxx"></span></label>
+        <div class="phone-field" id="rf-wa-other" hidden><label for="rf-wa"><span>WhatsApp number</span></label>
+          <div class="phone-group"><button type="button" class="cc"><span class="flag">🇬🇲</span><b>+220</b></button>
+          <input type="tel" id="rf-wa" maxlength="24" autocomplete="off"></div></div>
         <label><span>Email <span class="opt">(optional)</span></span>
           <input type="email" id="rf-email" maxlength="120" autocomplete="email" placeholder="name@email.com"></label>
         <div class="area-field">
@@ -389,6 +389,8 @@
   </div>
 </footer>
 <script src="/assets/names.js"></script>
+<script src="/assets/countries.js"></script>
+<script src="/assets/phone.js"></script>
 <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 <script>
   // "Get notified at launch" → Supabase (the website can only add a sign-up, never read the list).
@@ -438,17 +440,6 @@
       }
     };
   }
-  // Phone boxes: digits only, shown as "872 874 494" while typing (a pasted +220 is removed).
-  function phoneBox(el) {
-    el.addEventListener('input', () => {
-      let d = westernDigits(el.value).replace(/\D/g, '').replace(/^00/, '');
-      d = d.slice(0, d.startsWith('220') ? 12 : 9);
-      if (d.startsWith('220') && d.length === 12) d = d.slice(3);
-      el.value = d.length <= 9 && !(d.startsWith('220') && d.length > 3)
-        ? [d.slice(0, 3), d.slice(3, 6), d.slice(6, 9)].filter(Boolean).join(' ') : d;
-    });
-  }
-  const phoneDigits = v => { let d = westernDigits(v).replace(/\D/g, ''); if (d.startsWith('220') && d.length === 12) d = d.slice(3); return d; };
   // After a successful form: hide the form and show a thank-you card instead.
   function thanks(formEl, title, text, againLabel) {
     const box = document.createElement('div');
@@ -480,14 +471,14 @@
   const nfArea = areaPicker('nf');
   // Grey "Choose…" until a sex / age group is picked.
   document.querySelectorAll('#notify-form select').forEach(x => { const f = () => x.classList.toggle('empty', !x.value); x.addEventListener('change', f); f(); });
-  phoneBox(document.getElementById('nf-phone'));
+  const nfPhone = phoneBox('nf-phone');
 
   const form = document.getElementById('notify-form'), msg = document.getElementById('nf-msg'), btn = document.getElementById('nf-btn');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = nfName.value();
-    const phone = phoneDigits(document.getElementById('nf-phone').value);
-    if (phone && phone.length !== 9) { msg.textContent = t('The phone number has 9 digits, e.g. 8xx xxx xxx.'); msg.className = 'msg bad'; return; }
+    const phone = nfPhone.value();
+    if (phone && !nfPhone.ok()) { msg.textContent = t('Please check your phone number. A Gambian number has 7 or 9 digits; for another country, choose its code.'); msg.className = 'msg bad'; return; }
     const email = document.getElementById('nf-email').value.trim();
     if (!name) { msg.textContent = t('Please enter your full name.'); msg.className = 'msg bad'; return; }
     if (name.split(/\s+/).length < 2) { msg.textContent = t('Please enter your full name (first name and surname).'); msg.className = 'msg bad'; return; }
@@ -509,7 +500,7 @@
       });
       const a = await r.json().catch(() => ({}));
       if (r.ok && a.ok) {
-        form.reset(); nfArea.reset(); nfName.reset(); msg.textContent = ''; msg.className = 'msg';
+        form.reset(); nfArea.reset(); nfName.reset(); nfPhone.reset(); msg.textContent = ''; msg.className = 'msg';
         thanks(form, t('Thank you, {}!', name.split(/\s+/)[0]),
           t('You are on the list. We plan to launch in February 2027, and we will let you know the day the app is ready to download.'),
           t('Sign up someone else'));
@@ -525,7 +516,7 @@
   });
   // Pre-launch rider application → Supabase (the website can only add an application, never read the list).
   const rfArea = areaPicker('rf');
-  ['rf-phone', 'rf-phone2', 'rf-wa'].forEach(id => phoneBox(document.getElementById(id)));
+  const rfPhones = Object.fromEntries(['rf-phone', 'rf-phone2', 'rf-wa'].map(id => [id, phoneBox(id)]));
   const rform = document.getElementById('rider-form'), rmsg = document.getElementById('rf-msg'), rbtn = document.getElementById('rf-btn');
   const one = n => { const sel = rform.querySelector(`select[name="${n}"]`);
     return sel ? (sel.value || null) : ((rform.querySelector(`input[name="${n}"]:checked`) || {}).value || null); };
@@ -533,7 +524,7 @@
                   afternoon_evening: ['afternoon', 'evening'], any: ['morning', 'afternoon', 'evening'] };
   const many = n => [...rform.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value);
   const show = (id, on) => { const el = document.getElementById(id); el.hidden = !on;
-    if (!on) el.querySelectorAll('input, select').forEach(x => { x.tagName === 'SELECT' || x.type === 'tel' ? x.value = '' : x.checked = false; }); };
+    if (!on) el.querySelectorAll('input, select').forEach(x => { rfPhones[x.id] ? rfPhones[x.id].reset() : x.tagName === 'SELECT' ? x.value = '' : x.checked = false; }); };
   // "No, never" and "No smartphone yet" cannot be ticked together with another answer.
   const ALONE = { deliveries: 'no', phones: 'none' };
   rform.addEventListener('change', e => {
@@ -552,7 +543,7 @@
     show('rf-bike_papers-q', ['own', 'access'].includes(one('bike')));
     show('rf-bike_condition-q', ['own', 'access'].includes(one('bike')));
     show('rf-wa-other', one('whatsapp') === 'other');
-    const has2 = phoneDigits(document.getElementById('rf-phone2').value).length > 0;
+    const has2 = rfPhones['rf-phone2'].value() !== '';
     rform.querySelectorAll('input[name="whatsapp"][value="phone2"], input[name="whatsapp"][value="both"]').forEach(x => {
       x.closest('label').hidden = !has2; if (!has2) x.checked = false; });
     rform.querySelectorAll('.chip').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
@@ -572,17 +563,18 @@
   rform.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = rfName.value();
-    const phone = phoneDigits(document.getElementById('rf-phone').value);
-    const phone2 = phoneDigits(document.getElementById('rf-phone2').value);
-    const wa = phoneDigits(document.getElementById('rf-wa').value);
+    const phone = rfPhones['rf-phone'].value();
+    const phone2 = rfPhones['rf-phone2'].value();
+    const wa = rfPhones['rf-wa'].value();
     const email = document.getElementById('rf-email').value.trim();
     const where = rfArea.value();
     if (name.split(/\s+/).length < 2) return bad('Please enter your full name (first name and surname).', 'rf-name');
-    if (phone.length !== 9) return bad('Please enter your phone number – 9 digits, e.g. 8xx xxx xxx.', 'rf-phone');
-    if (phone2 && phone2.length !== 9) return bad('The second number has 9 digits, e.g. 8xx xxx xxx – or leave it empty.', 'rf-phone2');
+    if (!phone) return bad('Please enter your phone number.', 'rf-phone');
+    if (!rfPhones['rf-phone'].ok()) return bad('Please check your phone number. A Gambian number has 7 or 9 digits; for another country, choose its code.', 'rf-phone');
+    if (phone2 && !rfPhones['rf-phone2'].ok()) return bad('Please check the second number – or leave it empty.', 'rf-phone2');
     if (phone2 && phone2 === phone) return bad('The second number is the same as the first – please leave it empty.', 'rf-phone2');
     if (!one('whatsapp')) return bad('Please answer: which number is on WhatsApp?', 'rf-whatsapp-q');
-    if (one('whatsapp') === 'other' && wa.length !== 9) return bad('Please enter your WhatsApp number – 9 digits.', 'rf-wa-other');
+    if (one('whatsapp') === 'other' && (!wa || !rfPhones['rf-wa'].ok())) return bad('Please check your WhatsApp number.', 'rf-wa-other');
     if (!where.area) return bad('Please tell us where you live.', 'rf-area');
     const need = [['nationality', 'Please answer: nationality.'], ['licence', 'Please answer: motorcycle driving licence.'], ['bike', 'Please answer: motorbike.'],
                   ['experience', 'Please answer: riding experience.'], ['maps', 'Please answer: using Google Maps to find your way.'],
@@ -612,7 +604,7 @@
       const a = await r.json().catch(() => ({}));
       if (!r.ok) console.warn('Rider application error', r.status, a);
       if (r.ok && a.ok) {
-        rform.reset(); rfArea.reset(); rfName.reset(); refresh(); rmsg.textContent = ''; rmsg.className = 'msg';
+        rform.reset(); Object.values(rfPhones).forEach(x => x.reset()); rfArea.reset(); rfName.reset(); refresh(); rmsg.textContent = ''; rmsg.className = 'msg';
         thanks(rform, t('Thank you, {}!', name.split(/\s+/)[0]),
           t('We have your rider application. We will call you or send a message before launch (planned for February 2027) to meet you and check your documents and motorbike. You don\'t need to do anything else for now.'),
           t('Send another application'));

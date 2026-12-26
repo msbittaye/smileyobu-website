@@ -1,0 +1,3 @@
+flags.woff2 is used only on Windows computers, which have no flags of their own.
+Font file: "Twemoji Country Flags" from country-flag-emoji-polyfill (MIT licence), https://github.com/talkjs/country-flag-emoji-polyfill
+Flag graphics: Twemoji, copyright Twitter, Inc and other contributors, CC-BY 4.0, https://creativecommons.org/licenses/by/4.0/
