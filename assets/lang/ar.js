@@ -590,5 +590,16 @@ window.SY_LANG.ar = {
  "We tell you in the app before we change these terms. They are governed by the laws of The Gambia.": "نخبرك في التطبيق قبل تغيير هذه الشروط. وتخضع هذه الشروط لقوانين غامبيا.",
  "Rider terms": "شروط السائقين",
  "Rider terms · SmileYobu": "شروط السائقين · SmileYobu",
- "Read the rider terms": "اقرأ شروط السائقين"
+ "Read the rider terms": "اقرأ شروط السائقين",
+ "See the app": "شاهد التطبيق",
+ "This is how SmileYobu looks on your phone.": "هكذا يبدو SmileYobu على هاتفك.",
+ "The pictures show the app in English. The names in them are invented.": "تعرض الصور التطبيق باللغة الإنجليزية. الأسماء فيها غير حقيقية.",
+ "Follow your rider live on the map": "تابع السائق مباشرة على الخريطة",
+ "Choose the exact place on the map": "اختر المكان الدقيق على الخريطة",
+ "See the price before you book": "اعرف السعر قبل الحجز",
+ "Cash, mobile money or bank card": "نقدًا أو بالمحفظة الإلكترونية أو بالبطاقة البنكية",
+ "Chat in the app and translate messages": "تحدّث داخل التطبيق وترجم الرسائل",
+ "Send again in a few taps": "أرسل مرة أخرى بلمسات قليلة",
+ "In English, French and Arabic": "بالإنجليزية والفرنسية والعربية",
+ "For riders: see what you earn before you accept": "للسائقين: اعرف ما ستكسبه قبل القبول"
 };

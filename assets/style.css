@@ -280,3 +280,14 @@ select.lang { font: inherit; font-size: 14px; font-weight: 600; color: #fff; bac
   .top .nav { order: 3; width: 100%; }
 }
 .legal th, .legal td { overflow-wrap: anywhere; hyphens: auto; }
+
+/* See the app: swipe on a phone, four in a row on a computer */
+.app { background: var(--navy); color: #fff; }
+.app h2 { color: #fff; }
+.app .sub, .app .shots-note { color: #cfd7e6; }
+.shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; margin-top: 22px; }
+.shots figure { margin: 0; flex: 0 0 min(66vw, 250px); scroll-snap-align: center; }
+.shots img { display: block; width: 100%; height: auto; border: 5px solid #0d1526; border-radius: 26px; background: #fff; }
+.shots figcaption { text-align: center; font-weight: 700; font-size: 16px; line-height: 1.35; margin-top: 12px; color: #fff; }
+.shots-note { font-size: 14px; margin: 14px 0 0; }
+@media (min-width: 860px) { .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 26px; overflow: visible; } }

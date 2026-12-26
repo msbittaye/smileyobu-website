@@ -590,5 +590,16 @@ window.SY_LANG.fr = {
  "We tell you in the app before we change these terms. They are governed by the laws of The Gambia.": "Nous vous prévenons dans l'application avant de modifier ces conditions. Elles sont régies par les lois de la Gambie.",
  "Rider terms": "Conditions des livreurs",
  "Rider terms · SmileYobu": "Conditions des livreurs · SmileYobu",
- "Read the rider terms": "Lire les conditions des livreurs"
+ "Read the rider terms": "Lire les conditions des livreurs",
+ "See the app": "Découvrez l'application",
+ "This is how SmileYobu looks on your phone.": "Voici SmileYobu sur votre téléphone.",
+ "The pictures show the app in English. The names in them are invented.": "Les images montrent l'application en anglais. Les noms sont inventés.",
+ "Follow your rider live on the map": "Suivez votre livreur en direct sur la carte",
+ "Choose the exact place on the map": "Choisissez l'endroit exact sur la carte",
+ "See the price before you book": "Voyez le prix avant de réserver",
+ "Cash, mobile money or bank card": "Espèces, mobile money ou carte bancaire",
+ "Chat in the app and translate messages": "Discutez dans l'application et traduisez les messages",
+ "Send again in a few taps": "Renvoyez un colis en quelques touches",
+ "In English, French and Arabic": "En anglais, en français et en arabe",
+ "For riders: see what you earn before you accept": "Pour les livreurs : voyez votre gain avant d'accepter"
 };
