@@ -543,5 +543,12 @@ window.SY_LANG.fr = {
  "This link is not valid": "Ce lien n'est pas valable",
  "Ask the sender for a new link.": "Demandez un nouveau lien à l'expéditeur.",
  "Home": "Accueil",
- "Location": "Emplacement"
+ "Location": "Emplacement",
+ "Your email is confirmed": "Votre e-mail est confirmé",
+ "Email confirmed · SmileYobu": "E-mail confirmé · SmileYobu",
+ "Go back to the SmileYobu app and continue, or sign in with your email and password.": "Revenez dans l'application SmileYobu et continuez, ou connectez-vous avec votre e-mail et votre mot de passe.",
+ "Open the SmileYobu app": "Ouvrir l'application SmileYobu",
+ "If the button does nothing, close this page and open the app yourself.": "Si le bouton ne fait rien, fermez cette page et ouvrez l'application vous-même.",
+ "This link does not work any more": "Ce lien ne fonctionne plus",
+ "It was already used or it is too old. Please try to sign in in the SmileYobu app. If that does not work, write to support@smileyobu.com.": "Il a déjà été utilisé ou il est trop ancien. Essayez de vous connecter dans l'application SmileYobu. Si cela ne marche pas, écrivez à support@smileyobu.com."
 };

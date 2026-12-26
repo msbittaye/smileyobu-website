@@ -543,5 +543,12 @@ window.SY_LANG.ar = {
  "This link is not valid": "هذا الرابط غير صالح",
  "Ask the sender for a new link.": "اطلب من المرسل رابطًا جديدًا.",
  "Home": "الرئيسية",
- "Location": "الموقع"
+ "Location": "الموقع",
+ "Your email is confirmed": "تم تأكيد بريدك الإلكتروني",
+ "Email confirmed · SmileYobu": "تم تأكيد البريد · SmileYobu",
+ "Go back to the SmileYobu app and continue, or sign in with your email and password.": "ارجع إلى تطبيق SmileYobu وتابع، أو سجّل الدخول ببريدك الإلكتروني وكلمة المرور.",
+ "Open the SmileYobu app": "افتح تطبيق SmileYobu",
+ "If the button does nothing, close this page and open the app yourself.": "إذا لم يعمل الزر، أغلق هذه الصفحة وافتح التطبيق بنفسك.",
+ "This link does not work any more": "هذا الرابط لم يعد يعمل",
+ "It was already used or it is too old. Please try to sign in in the SmileYobu app. If that does not work, write to support@smileyobu.com.": "تم استخدامه من قبل أو أصبح قديمًا. حاول تسجيل الدخول في تطبيق SmileYobu. وإذا لم ينجح ذلك، اكتب إلى support@smileyobu.com."
 };
