@@ -376,7 +376,7 @@ window.SY_LANG.ar = {
  "Pickup and drop-off: address text, notes for the rider and map position (GPS coordinates), and any corrected address.": "الاستلام والتسليم: نص العنوان والملاحظات للسائق والموقع على الخريطة (إحداثيات GPS) وأي عنوان مصحح.",
  "Parcel size, whether it is fragile, your confirmation that it contains no prohibited items, and an optional photo of the parcel.": "حجم الطرد، وهل هو قابل للكسر، وتأكيدك أنه لا يحتوي على أشياء محظورة، وصورة اختيارية للطرد.",
  "Date and time, price, distance, payment method, payment timing and payment status.": "التاريخ والوقت والسعر والمسافة وطريقة الدفع ووقته وحالته.",
- "Messages exchanged in the app with your rider or SmileYobu Dispatch.": "الرسائل المتبادلة في التطبيق مع السائق أو فريق SmileYobu.",
+ "Messages exchanged in the app with your rider, SmileYobu Dispatch or SmileYobu Support, and if you report or block a person in the chat, who it was and the reason.": "الرسائل المتبادلة في التطبيق مع السائق أو فريق SmileYobu أو دعم SmileYobu، وإذا أبلغت عن شخص أو حظرته في المحادثة، من هو والسبب.",
  "Your rating of the delivery and the comments or tags you choose.": "تقييمك للتوصيل والتعليقات أو الوسوم التي تختارها.",
  "Proof of delivery: a photo of the parcel at the delivery place taken by the rider and, if the parcel is handed to someone other than the recipient, that person’s name, relationship and phone number.": "إثبات التسليم: صورة للطرد في مكان التسليم يلتقطها السائق، وإذا سُلّم الطرد إلى شخص غير المستلم، اسم ذلك الشخص وصلته ورقم هاتفه.",
  "<strong>Customers:</strong> your phone’s location only when you choose “Use my current location” or the map.": "<strong>العملاء:</strong> موقع هاتفك فقط عندما تختار «استخدام موقعي الحالي» أو الخريطة.",
