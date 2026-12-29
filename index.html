@@ -105,7 +105,7 @@
       <div class="card"><div class="num">1</div><h3>Book</h3>
         <p>Choose the pickup and drop-off on the map, add the phone numbers and the parcel size. You see the price before you book.</p></div>
       <div class="card"><div class="num">2</div><h3>Track</h3>
-        <p>The nearest rider accepts. Follow them live, chat in the app, and share the tracking link with the receiver.</p></div>
+        <p>A rider nearby accepts. Follow them live, chat in the app, and share the tracking link with the receiver.</p></div>
       <div class="card"><div class="num">3</div><h3>Delivered</h3>
         <p>The rider hands over the parcel and takes a photo as proof of delivery. You rate the delivery in the app.</p></div>
     </div>
@@ -174,11 +174,11 @@
         <h3>What you need</h3>
         <ul class="check">
           <li>18 years or older</li>
-          <li>A valid driving licence for motorcycles</li>
+          <li>A valid driving licence for motorcycles (not needed for a bicycle)</li>
           <li>Gambians: a national ID card or passport</li>
           <li>Non-Gambians: a valid residence permit (non-Gambian ID card) and a work permit</li>
           <li>A smartphone with mobile data</li>
-          <li>Your own motorbike (or a family member’s or friend’s) in good condition, with insurance and road licence – or ask about riding a SmileYobu motorbike</li>
+          <li>Your own motorbike (or a family member’s or friend’s) in good condition, with insurance and road licence – or your own bicycle for short deliveries – or ask about riding a SmileYobu motorbike</li>
           <li>A mobile money wallet or bank account for your earnings</li>
         </ul>
       </div>
@@ -197,7 +197,7 @@
     <div class="grid c2 earn">
       <div class="card">
         <div class="earn-pct">85%</div>
-        <h3>On your own motorbike</h3>
+        <h3>On your own motorbike or bicycle</h3>
         <p>You keep 85% of every delivery fee. You pay your own fuel and repairs.</p>
         <p class="earn-eg">Example: a D200 delivery – you earn <strong>D170</strong>.</p>
       </div>
@@ -270,12 +270,12 @@
         <label id="rf-licence-q"><span>Do you have a motorcycle driving licence?</span>
           <select name="licence" id="rf-licence"><option value="">Choose…</option><option value="yes">Yes, I have one</option><option value="applied">I have applied for it</option><option value="no">Not yet</option></select></label>
         <label id="rf-bike-q"><span>Do you have a motorbike?</span>
-          <select name="bike" id="rf-bike"><option value="">Choose…</option><option value="own">Yes, my own motorbike</option><option value="access">I can use a family member's or friend's motorbike</option><option value="need">No, I need a motorbike</option></select></label>
+          <select name="bike" id="rf-bike"><option value="">Choose…</option><option value="own">Yes, my own motorbike</option><option value="bicycle">No, but I have my own bicycle</option><option value="access">I can use a family member's or friend's motorbike</option><option value="need">No, I need a motorbike</option></select></label>
         <label id="rf-bike_papers-q" hidden><span>Is the motorbike insured and road-licensed?</span>
           <select name="bike_papers" id="rf-bike_papers"><option value="">Choose…</option><option value="yes">Yes</option><option value="expired">Yes, but not up to date</option><option value="no">No</option></select></label>
         <label id="rf-bike_condition-q" hidden><span>What condition is the motorbike in?</span>
           <select name="bike_condition" id="rf-bike_condition"><option value="">Choose…</option><option value="good">Good – ready to ride</option><option value="small_repairs">Needs small repairs</option><option value="big_repairs">Needs big repairs</option></select></label>
-        <label id="rf-experience-q"><span>How long have you been riding a motorbike?</span>
+        <label id="rf-experience-q"><span>How long have you been riding a motorbike or bicycle?</span>
           <select name="experience" id="rf-experience"><option value="">Choose…</option><option value="lt1">Less than 1 year</option><option value="1to3">1 to 3 years</option><option value="gt3">More than 3 years</option></select></label>
         <fieldset class="q" id="rf-deliveries-q"><legend>Have you done deliveries before? <span class="opt">(tick all that apply)</span></legend>
           <div class="ticks">
@@ -340,17 +340,17 @@
         <details data-k="lost damaged broken missing stolen compensation refund complaint remboursement استرداد مفقود مسروق"><summary>What if my parcel is lost or damaged?</summary><p>Contact us within 48 hours through the app or by email. We look into every case and agree fair compensation when the loss or damage happened in our care.</p></details>
         <details data-k="schedule later tomorrow time book ahead"><summary>Can I schedule a delivery for later?</summary><p>Yes, from 1 hour to 7 days ahead, between 07:00 and 21:00.</p></details>
         <details data-k="several multiple drop-offs destinations places parcels orders business food restaurant shop"><summary>Can I send parcels to several places in one booking?</summary><p>Yes – up to 3 drop-offs from the same pickup, if they are in roughly the same direction. The app puts them in the best order, and each receiver gets their parcel with its own proof of delivery. Each extra drop-off adds a charge, shown before you book. The sender pays for the whole trip, online or in cash at the pickup.</p></details>
-        <details data-k="safety safe trust police emergency"><summary>Is my rider safe and trustworthy?</summary><p>Every rider is checked: identity, driving licence and motorbike documents. You see the rider's name, photo and motorbike plate, follow them live, and the app has a safety button with emergency numbers.</p></details>
+        <details data-k="safety safe trust police emergency"><summary>Is my rider safe and trustworthy?</summary><p>Every rider is checked: identity, and for motorbikes the driving licence and the documents of the motorbike. You see the rider's name, photo and motorbike plate, follow them live, and the app has a safety button with emergency numbers.</p></details>
       </div>
       <div>
         <h3>Riders</h3>
         <details><summary>How do I become a rider?</summary><p>Fill in the <a href="#apply">pre-launch rider application</a> now – we contact riders before launch. When the app is out, you also apply in the app (Profile → Apply to ride) with your documents and photo.</p></details>
         <details data-k="foreigner foreign Senegalese Guinean residence permit work permit nationality"><summary>I am not Gambian. Can I ride?</summary><p>Yes, if you live and may work in The Gambia legally: you need a valid residence permit (non-Gambian ID card) and a work permit, plus a motorcycle driving licence.</p></details>
-        <details><summary>I don't have a motorbike. Can I still ride?</summary><p>Ask us about riding a SmileYobu motorbike. Places are limited.</p></details>
-        <details data-k="earn earnings money salary pay commission percent share income"><summary>How much can I earn?</summary><p>On your own motorbike you keep 85% of every delivery fee and pay your own fuel and repairs. On a SmileYobu motorbike you get 30%, and SmileYobu provides the motorbike, fuel and maintenance. The app shows what you earn before you accept each offer, and your totals in Earnings.</p></details>
+        <details><summary>I don't have a motorbike. Can I still ride?</summary><p>You can use your own bicycle for short deliveries: up to 2 km to the pickup and up to 3 km to the drop-off. Or ask us about riding a SmileYobu motorbike; places are limited.</p></details>
+        <details data-k="earn earnings money salary pay commission percent share income"><summary>How much can I earn?</summary><p>On your own motorbike or bicycle you keep 85% of every delivery fee and pay your own fuel and repairs. On a SmileYobu motorbike you get 30%, and SmileYobu provides the motorbike, fuel and maintenance. The app shows what you earn before you accept each offer, and your totals in Earnings.</p></details>
         <details><summary>Can I choose my working hours?</summary><p>Yes. Go online when you want to receive offers and offline when you stop.</p></details>
-        <details><summary>Do I have to accept every offer?</summary><p>No, you can decline. Your acceptance rate is shown in the app and is part of your performance review.</p></details>
-        <details data-k="payout salary earnings wallet bank"><summary>How do I get paid?</summary><p>Once a month, to your mobile money wallet or bank account. The cash you collect from customers is handed in to SmileYobu every day; your earnings are paid separately.</p></details>
+        <details><summary>Do I have to accept every offer?</summary><p>No, you can decline. But your acceptance rate counts: among riders near the pickup, the one with the higher rate is asked first. Requests you missed without internet do not count.</p></details>
+        <details data-k="payout salary earnings wallet bank"><summary>How do I get paid?</summary><p>On the last day of each month, to your mobile money wallet or bank account. If that day is a weekend or a public holiday, bank accounts are paid on the last working day before. The cash you collect from customers is handed in to SmileYobu every day; your earnings are paid separately.</p></details>
       </div>
       <div>
         <h3>Account and privacy</h3>

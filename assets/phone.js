@@ -68,8 +68,8 @@
       group.classList.toggle('wrong', wrong); hint.classList.toggle('wrong', wrong);
       const moved = country === GAMBIA && !el.value.includes('+') ? movedTo(local()) : null;
       use.hidden = !moved;
-      if (moved) use.textContent = t('Use this number:') + ' \u2066' + moved[1] + local() + '\u2069';
-      hint.textContent = moved && wrong ? moved[0] + ': ' + t('these numbers have 9 digits now.')
+      if (moved) use.textContent = t('Tap to change it to') + ' \u2066' + (moved[1] + local()).replace(/(\d{3})(?=\d)/g, '$1 ') + '\u2069';
+      hint.textContent = moved ? moved[0] + ': ' + t('these numbers have 9 digits now.')
         : country === GAMBIA ? t('Africell, QCell and Comium numbers have 9 digits. Gamcel and Gamtel numbers have 7.')
         : wrong ? t('Please check this number.') : t('Type the number without the country code.');
     }
