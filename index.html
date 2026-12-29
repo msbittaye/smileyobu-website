@@ -19,7 +19,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/logo.png" alt=""><span class="name">Smile<b>Yobu</b></span></a>
+    <a class="brand" href="./"><img src="assets/pin.png" alt=""><span class="name">Smile<b>Yobu</b></span></a>
     <nav class="nav">
       <a href="#notify" class="hide-sm">Get notified</a>
       <a href="#how" class="hide-sm">How it works</a>
@@ -49,7 +49,7 @@
       </div>
     </div>
     <div class="hero-card">
-      <img src="assets/logo.png" alt="SmileYobu logo: a delivery motorbike above a smile">
+      <img src="assets/logo.png" alt="SmileYobu logo: a delivery rider on a motorbike with a smiling box">
       <p>Delivered with a smile</p>
     </div>
   </div>
@@ -373,7 +373,9 @@
       <div class="card"><div class="icon">✉️</div><h3>Email</h3>
         <p><a href="mailto:support@smileyobu.com">support@smileyobu.com</a></p></div>
       <div class="card"><div class="icon">📞</div><h3>Phone / WhatsApp</h3>
-        <p><a href="tel:+220866536508">+220 866 536 508</a><br><a href="tel:+220872874494">+220 872 874 494</a></p></div>
+        <p><a href="tel:+220866536508">+220 866 536 508</a><br><a href="tel:+220872874494">+220 872 874 494</a></p>
+        <p style="margin-top:12px"><a class="btn btn-orange" href="https://wa.me/220866536508" target="_blank" rel="noopener">Write to us on WhatsApp</a></p>
+        <p class="small">You can also send a voice message.</p></div>
       <div class="card"><div class="icon">🏠</div><h3>Address</h3>
         <p>Tallinding, Kanifing Municipality<br>The Gambia</p></div>
     </div>
@@ -478,7 +480,7 @@
     e.preventDefault();
     const name = nfName.value();
     const phone = nfPhone.value();
-    if (phone && !nfPhone.ok()) { msg.textContent = t('Please check your phone number. A Gambian number has 7 or 9 digits; for another country, choose its code.'); msg.className = 'msg bad'; return; }
+    if (phone && !nfPhone.ok()) { msg.textContent = t('Please check your phone number. Africell, QCell and Comium numbers have 9 digits, Gamcel and Gamtel numbers 7; for another country, choose its code.'); msg.className = 'msg bad'; return; }
     const email = document.getElementById('nf-email').value.trim();
     if (!name) { msg.textContent = t('Please enter your full name.'); msg.className = 'msg bad'; return; }
     if (name.split(/\s+/).length < 2) { msg.textContent = t('Please enter your full name (first name and surname).'); msg.className = 'msg bad'; return; }
@@ -570,7 +572,7 @@
     const where = rfArea.value();
     if (name.split(/\s+/).length < 2) return bad('Please enter your full name (first name and surname).', 'rf-name');
     if (!phone) return bad('Please enter your phone number.', 'rf-phone');
-    if (!rfPhones['rf-phone'].ok()) return bad('Please check your phone number. A Gambian number has 7 or 9 digits; for another country, choose its code.', 'rf-phone');
+    if (!rfPhones['rf-phone'].ok()) return bad('Please check your phone number. Africell, QCell and Comium numbers have 9 digits, Gamcel and Gamtel numbers 7; for another country, choose its code.', 'rf-phone');
     if (phone2 && !rfPhones['rf-phone2'].ok()) return bad('Please check the second number – or leave it empty.', 'rf-phone2');
     if (phone2 && phone2 === phone) return bad('The second number is the same as the first – please leave it empty.', 'rf-phone2');
     if (!one('whatsapp')) return bad('Please answer: which number is on WhatsApp?', 'rf-whatsapp-q');

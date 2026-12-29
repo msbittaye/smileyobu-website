@@ -305,3 +305,7 @@ select.lang { font: inherit; font-size: 14px; font-weight: 600; color: #fff; bac
 .shots figcaption { text-align: center; font-weight: 700; font-size: 16px; line-height: 1.35; margin-top: 12px; color: #fff; }
 .shots-note { font-size: 14px; margin: 14px 0 0; }
 @media (min-width: 860px) { .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 26px; overflow: visible; } }
+
+/* Old Gambian number: the right one with one tap */
+.use-number { display: block; margin: 6px 0 0; padding: 9px 14px; border: 1px solid #b45309; border-radius: 8px; background: #fff1dc; color: #7a3a00; font: inherit; font-weight: 600; cursor: pointer; }
+.use-number[hidden] { display: none; }

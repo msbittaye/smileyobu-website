@@ -31,6 +31,17 @@
     return { country: GAMBIA, local: withCode ? digits.slice(3) : digits, known: true };
   }
 
+  // Gambian numbering plan since 4 September 2026 (PURA). Gamcel and Gamtel keep 7 digits for now.
+  const keepsSeven = d => /^(9|4[2-9]|56)/.test(d);
+  function movedTo(d) {
+    if (d.length !== 7 || keepsSeven(d)) return null;
+    if (/^(2|7|4[01])/.test(d)) return ['Africell', '87'];
+    if (/^[35]/.test(d)) return ['QCell', '83'];
+    if (/^(6|8[4-7])/.test(d)) return ['Comium', '86'];
+    return null;
+  }
+  const gambian = d => d.length === 9 ? /^(83|86|87|89|44)/.test(d) : d.length === 7 && keepsSeven(d);
+
   /** Makes the box work; returns { value(): '' or '+220872874494', ok(), reset() }. */
   window.phoneBox = function (id) {
     const el = document.getElementById(id), group = el.closest('.phone-group'), btn = group.querySelector('.cc');
@@ -39,14 +50,15 @@
     const pop = document.createElement('div'); pop.className = 'cc-list'; pop.hidden = true; pop.setAttribute('data-no-lang', '');
     const search = document.createElement('input'); search.type = 'text'; search.autocomplete = 'off'; search.maxLength = 40;
     const list = document.createElement('ul');
-    pop.append(search, list); group.after(pop, hint); el.setAttribute('aria-describedby', hint.id);
+    pop.append(search, list); const use = document.createElement('button'); use.type = 'button'; use.className = 'use-number'; use.hidden = true; use.setAttribute('data-no-lang', '');
+    group.after(pop, hint, use); el.setAttribute('aria-describedby', hint.id);
     btn.setAttribute('aria-expanded', 'false');
     let country = GAMBIA;
     const local = () => el.value.replace(/\D/g, '');
     const ok = () => {
       const n = local().length;
       if (el.value.includes('+')) return false;
-      return country === GAMBIA ? n === 7 || n === 9 : n >= 4 && String(country[0]).length + n <= 15;
+      return country === GAMBIA ? gambian(local()) : n >= 4 && String(country[0]).length + n <= 15;
     };
     function draw() {
       btn.querySelector('.flag').textContent = flag(country);
@@ -54,7 +66,11 @@
       btn.setAttribute('aria-label', `${t('Country code')}: ${nameOf(country)} +${country[0]}`);
       const wrong = !!el.value && document.activeElement !== el && !ok();   // red only after typing is finished
       group.classList.toggle('wrong', wrong); hint.classList.toggle('wrong', wrong);
-      hint.textContent = country === GAMBIA ? t('Gambian numbers have 7 or 9 digits.')
+      const moved = country === GAMBIA && !el.value.includes('+') ? movedTo(local()) : null;
+      use.hidden = !moved;
+      if (moved) use.textContent = t('Use this number:') + ' \u2066' + moved[1] + local() + '\u2069';
+      hint.textContent = moved && wrong ? moved[0] + ': ' + t('these numbers have 9 digits now.')
+        : country === GAMBIA ? t('Africell, QCell and Comium numbers have 9 digits. Gamcel and Gamtel numbers have 7.')
         : wrong ? t('Please check this number.') : t('Type the number without the country code.');
     }
     function fill() {
@@ -94,7 +110,14 @@
       if (el.value !== v) el.value = v;
       draw();
     });
-    el.addEventListener('focus', draw); el.addEventListener('blur', draw);
+    use.addEventListener('pointerdown', e => e.preventDefault());
+    use.addEventListener('click', () => { const m = movedTo(local()); if (m) { el.value = m[1] + local(); draw(); } });
+    el.addEventListener('focus', draw);
+    el.addEventListener('blur', () => {
+      // 0877677033: the 0 is only for calls inside the country.
+      if (country === GAMBIA && /^0(\d{7}|\d{9})$/.test(el.value)) el.value = el.value.slice(1);
+      draw();
+    });
     document.addEventListener('sy-language', () => { close(); draw(); });
     draw();
     return {
