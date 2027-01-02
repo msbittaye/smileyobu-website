@@ -100,7 +100,7 @@
       "Tracking links stop working when the delivery ends."];
     if (d.trip) return [t("{} of {} delivered", d.stops.filter((s) => s.phase === "delivered").length, d.stops.length), ""];
     if (d.status === "submitted") return ["Finding a rider…", ""];
-    if (d.status === "assigned" || d.status === "heading_to_pickup") return ["The rider is collecting the parcel", "The map opens when your delivery is next."];
+    if (d.status === "assigned" || d.status === "heading_to_pickup") return ["The rider is collecting the package", "The map opens when your delivery is next."];
     const at = arrival(d.rider_position, d.destination);
     switch (d.phase) {
       case "on_the_way": return d.arrived ? ["Your rider is here", ""] : [at ? t("Arrives at about {}", at) : "On the way to you", ""];
