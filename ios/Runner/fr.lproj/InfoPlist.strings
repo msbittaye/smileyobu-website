@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "SmileYobu utilise votre position pour indiquer le lieu de collecte ou de livraison. Les livreurs la partagent lorsqu'ils sont en ligne, même quand une autre application comme Google Maps est ouverte, afin que les clients puissent suivre la livraison.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "SmileYobu utilise votre position pour le lieu de collecte ou de livraison, et pour les livreurs en ligne.";
+"NSCameraUsageDescription" = "SmileYobu utilise l'appareil photo pour la photo de votre colis, la preuve de livraison et les documents des livreurs.";
+"NSPhotoLibraryUsageDescription" = "SmileYobu ouvre vos photos pour que vous puissiez choisir une photo de votre colis ou de vos documents.";
+"NSContactsUsageDescription" = "SmileYobu ouvre vos contacts pour que vous puissiez choisir la personne qui envoie ou reçoit le colis.";

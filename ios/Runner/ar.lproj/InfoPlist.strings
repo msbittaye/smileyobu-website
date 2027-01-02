@@ -1,0 +1,5 @@
+"NSLocationWhenInUseUsageDescription" = "يستخدم SmileYobu موقعك لتحديد مكان الاستلام أو التسليم. ويشارك السائقون موقعهم أثناء اتصالهم، حتى عند فتح تطبيق آخر مثل خرائط Google، حتى يتمكن العملاء من متابعة التوصيل.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يستخدم SmileYobu موقعك لمكان الاستلام أو التسليم، وللسائقين أثناء اتصالهم.";
+"NSCameraUsageDescription" = "يستخدم SmileYobu الكاميرا لتصوير طردك وإثبات التسليم ومستندات السائقين.";
+"NSPhotoLibraryUsageDescription" = "يفتح SmileYobu صورك لتختار صورة لطردك أو لمستنداتك.";
+"NSContactsUsageDescription" = "يفتح SmileYobu جهات الاتصال لتختار الشخص الذي يرسل الطرد أو يستلمه.";

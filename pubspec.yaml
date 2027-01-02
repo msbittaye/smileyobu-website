@@ -1,0 +1,58 @@
+name: spectrum_delivery
+description: Spectrum Delivery Flutter MVP
+publish_to: none
+version: 0.1.0+21
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  # Arabic, French: date pickers and right-to-left.
+  flutter_localizations:
+    sdk: flutter
+  csv: ^6.0.0
+  flutter_map: 7.0.2
+  geolocator: ^14.1.1
+  latlong2: 0.9.1
+  shared_preferences: ^2.5.6
+  # 2.5.0 and 2.5.1 stop the store version on the logo (fault in the add-on, repaired in 2.5.2).
+  shared_preferences_android: '>=2.5.2 <3.0.0'
+  supabase_flutter: ^2.18.3
+  url_launcher: ^6.3.0
+  # Tracking links (smileyobu.com/track.html) that open in the app.
+  app_links: '>=6.4.1 <8.0.0'
+  # Google sign-in inside the app (Android account picker).
+  google_sign_in: ^7.1.0
+  # "Continue with Apple" (iPhone only; Apple asks for it next to Google).
+  sign_in_with_apple: '>=7.0.1 <9.0.0'
+  crypto: ^3.0.3
+  # The number of this version, for "There is a new version" on Home.
+  package_info_plus: '>=8.0.0 <11.0.0'
+  audioplayers: ^6.1.0
+  # "Choose from contacts" when booking (the phone's own list, no permission needed).
+  flutter_native_contact_picker: '>=0.0.10 <0.1.0'
+  image_picker: ^1.1.2
+  path_provider: ^2.1.4
+  vector_map_tiles: ^8.0.0
+  # Google Maps (map display; search and routes go through our server).
+  google_maps_flutter: ^2.12.0
+  # Push notifications (pilot item 4).
+  firebase_core: ^4.15.0
+  # 16.7.0 or newer: before, a new iPhone app could miss its address for notifications.
+  firebase_messaging: ^16.7.0
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/settlements.csv
+    - assets/data/approved_service_area.geojson
+    - assets/branding/spectrum_logo.png
+    - assets/branding/smileyobu_icon.png
+    - assets/branding/smileyobu_pin.png
+    - assets/branding/smileyobu_wide.png
+    - assets/sounds/offer_alert.wav
+    - assets/food/
